@@ -8,3 +8,5 @@ Refresh after publishing changes in Framer:
     git add -A && git commit -m "Refresh" && git push
 
 `icons.txt` lists icon modules Framer loads at runtime by name. Add a line if an icon goes missing.
+
+`patches.mjs` (run at the end of `build.mjs`) applies edits made in Framer that could not be published: compressed Aegis videos (`overrides/`) and the dark-mode card text colour. Each patch does nothing once Framer's published site already contains the change.

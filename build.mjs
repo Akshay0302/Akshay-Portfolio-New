@@ -56,3 +56,4 @@ const missBefore = failed.length
 await Promise.all(Array.from({ length: 10 }, worker))
 console.log("guessed originals fetched; misses ignored:", failed.length - missBefore); failed.length = missBefore
 console.log("files", count, "MB", (bytes / 1e6).toFixed(1), "failed", failed.length); failed.slice(0, 20).forEach(f => console.log(" ", f))
+await import("./patches.mjs")

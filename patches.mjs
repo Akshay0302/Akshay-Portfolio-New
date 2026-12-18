@@ -1,0 +1,30 @@
+// Edits that are made in Framer but cannot be published right now. Applied after every crawl.
+// Each patch does nothing once Framer's published site already contains the change.
+import fs from "fs"; import path from "path"
+const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)])
+const texts = walk("public").filter(f => /\.(html|mjs)$/.test(f))
+const log = []
+
+// 1. Aegis videos: compressed versions (same size/quality look, ~70% smaller). old file -> override file
+const VIDEOS = { "55hezs1h9BcTsGK596HwkUE5M.mp4": "aegis-hero.mp4", "mxBZwn9ozmm6GxejyhxjFXn7DPI.mp4": "aegis-features.mp4", "BqNF3EKouDJ2cxKJgaBQZdJLpMw.mov": "aegis-phone-main.mp4" }
+for (const [oldName, newName] of Object.entries(VIDEOS)) {
+  fs.copyFileSync(path.join("overrides", newName), path.join("public/f/assets", newName))
+  let n = 0
+  for (const f of texts) { const t = fs.readFileSync(f, "utf8"); if (t.includes("/f/assets/" + oldName)) { fs.writeFileSync(f, t.split("/f/assets/" + oldName).join("/f/assets/" + newName)); n++ } }
+  if (n) fs.rmSync(path.join("public/f/assets", oldName), { force: true })
+  log.push(`video ${oldName} -> ${newName} in ${n} files`)
+}
+
+// 2. Dark mode: grey card text (Servives Card 3 and 4) -> secondary text colour token
+const OLD = "var(--token-1e82421d-fa51-4ed5-a2bd-940c1445b2cb, rgb(98, 98, 98))", NEW = "var(--token-ca826c3f-3d1b-4c03-a371-5bf026e68e58, rgb(108, 108, 112))"
+for (const f of texts.filter(f => f.endsWith(".mjs"))) {
+  let t = fs.readFileSync(f, "utf8"), n = 0
+  for (const id of ["xjy3Iajxl", "pDHwaOJZb"]) {
+    const i = t.indexOf("layoutId:`" + id + "`"); if (i < 0) continue
+    const a = t.lastIndexOf("/*#__PURE__*/ m(j,", i), b = t.indexOf("withExternalLayout", i)
+    const seg = t.slice(a, b); if (!seg.includes(OLD)) continue
+    t = t.slice(0, a) + seg.split(OLD).join(NEW) + t.slice(b); n++
+  }
+  if (n) { fs.writeFileSync(f, t); log.push(`card text colour fixed (${n}) in ${path.basename(f)}`) }
+}
+console.log(log.join("\n"))
