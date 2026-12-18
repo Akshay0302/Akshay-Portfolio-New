@@ -28,3 +28,14 @@ for (const f of texts.filter(f => f.endsWith(".mjs"))) {
   if (n) { fs.writeFileSync(f, t); log.push(`card text colour fixed (${n}) in ${path.basename(f)}`) }
 }
 console.log(log.join("\n"))
+
+// 3. Before/after slider handle (BMW): the swipe icon was white-on-white in dark mode. Make it dark in both modes.
+{
+  const f = "public/f/sites/KsjGLEP6poLIRVufn7sHy/cfLzREZMBE2Ig-AVT776IKTMObfo2dtERW76lIvb0yI.CKPyKyxk.mjs";
+  const fs = await import("fs");
+  let s = fs.readFileSync(f, "utf8");
+  const OLD = "color:`var(--token-370a7263-3c52-4384-bfa1-6e00d5c8156d, rgb(18, 18, 18))`,height:`100%`,iconSearch:`Home`,iconSelection:`Swipe`";
+  const NEW = "color:`#121212`,height:`100%`,iconSearch:`Home`,iconSelection:`Swipe`";
+  const n = s.split(OLD).length - 1;
+  if (n) { fs.writeFileSync(f, s.split(OLD).join(NEW)); console.log("slider handle icon patched:", n); }
+}

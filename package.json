@@ -1,0 +1,24 @@
+{
+  "name": "portfolio-vercel",
+  "version": "1.0.0",
+  "description": "Self-hosted copy of the published Framer site: pages, Framer's JS modules, images, videos and fonts are served from this repo (`public/`), so Framer's bandwidth is not used.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Akshay0302/Portfolio.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Akshay0302/Portfolio/issues"
+  },
+  "homepage": "https://github.com/Akshay0302/Portfolio#readme",
+  "dependencies": {
+    "sharp": "^0.35.6"
+  }
+}
