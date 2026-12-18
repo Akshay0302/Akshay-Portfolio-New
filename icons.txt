@@ -1,0 +1,8 @@
+feather-icons/arrow-up-right.js@0.0.29
+feather-icons/arrow-up.js@0.0.29
+material-icons/Assignment.js@0.0.32
+material-icons/DesignServices.js@0.0.32
+material-icons/Lightbulb.js@0.0.32
+material-icons/Swipe.js@0.0.32
+material-icons/ThumbDown.js@0.0.32
+material-icons/ThumbUp.js@0.0.32

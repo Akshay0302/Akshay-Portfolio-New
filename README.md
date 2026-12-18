@@ -1,4 +1,10 @@
-# Portfolio (static home page)
+# Portfolio (static copy of the Framer site)
 
-Static copy of the published Framer home page. `node build.mjs` re-fetches the live page and saves its
-images, videos and fonts into `public/f/`. Vercel serves `public/` as is (no build step).
+Self-hosted copy of the published Framer site: pages, Framer's JS modules, images, videos and fonts are served from this repo (`public/`), so Framer's bandwidth is not used.
+
+Refresh after publishing changes in Framer:
+
+    node build.mjs        # re-crawls the live site into public/
+    git add -A && git commit -m "Refresh" && git push
+
+`icons.txt` lists icon modules Framer loads at runtime by name. Add a line if an icon goes missing.

@@ -1,0 +1,8 @@
+/*
+ * ThumbDown (material-icons/ThumbDown@0.0.32)
+ *
+ * Learn More: https://www.framer.com/asset-urls
+ */
+
+export * from "/f/modules/Tscc6EDs57n0o2P8Fdw2/EijNAa2bAZZM8uvARi5P/ThumbDown.js"
+export { default } from "/f/modules/Tscc6EDs57n0o2P8Fdw2/EijNAa2bAZZM8uvARi5P/ThumbDown.js"

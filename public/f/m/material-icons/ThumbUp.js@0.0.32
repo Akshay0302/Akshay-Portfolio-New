@@ -1,0 +1,8 @@
+/*
+ * ThumbUp (material-icons/ThumbUp@0.0.32)
+ *
+ * Learn More: https://www.framer.com/asset-urls
+ */
+
+export * from "/f/modules/lJrzcF9Cyzbji8atFQOo/Ji2upJwxBcS1LYWt3NhH/ThumbUp.js"
+export { default } from "/f/modules/lJrzcF9Cyzbji8atFQOo/Ji2upJwxBcS1LYWt3NhH/ThumbUp.js"

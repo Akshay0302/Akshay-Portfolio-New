@@ -1,0 +1,8 @@
+/*
+ * Lightbulb (material-icons/Lightbulb@0.0.32)
+ *
+ * Learn More: https://www.framer.com/asset-urls
+ */
+
+export * from "/f/modules/c7LgUl8PyWOyAqGgQgUR/4OKrYHjov9LhfiSGNOhg/Lightbulb.js"
+export { default } from "/f/modules/c7LgUl8PyWOyAqGgQgUR/4OKrYHjov9LhfiSGNOhg/Lightbulb.js"

@@ -1,0 +1,8 @@
+/*
+ * DesignServices (material-icons/DesignServices@0.0.32)
+ *
+ * Learn More: https://www.framer.com/asset-urls
+ */
+
+export * from "/f/modules/YgxXHEtBigMwtPpzd9lK/SotG20WiGLdm5huVDlfr/DesignServices.js"
+export { default } from "/f/modules/YgxXHEtBigMwtPpzd9lK/SotG20WiGLdm5huVDlfr/DesignServices.js"

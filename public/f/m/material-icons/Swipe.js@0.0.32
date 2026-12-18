@@ -1,0 +1,8 @@
+/*
+ * Swipe (material-icons/Swipe@0.0.32)
+ *
+ * Learn More: https://www.framer.com/asset-urls
+ */
+
+export * from "/f/modules/5kMhAScY9zbeVsiLBphz/M2rb6UUhHzZTOogJcQfN/Swipe.js"
+export { default } from "/f/modules/5kMhAScY9zbeVsiLBphz/M2rb6UUhHzZTOogJcQfN/Swipe.js"

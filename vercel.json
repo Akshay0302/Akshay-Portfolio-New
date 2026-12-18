@@ -1,5 +1,7 @@
 {
+  "cleanUrls": true,
   "headers": [
+    { "source": "/f/m/(.*)", "headers": [{ "key": "Content-Type", "value": "text/javascript; charset=utf-8" }] },
     { "source": "/f/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
   ]
 }

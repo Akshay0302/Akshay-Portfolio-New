@@ -1,0 +1,8 @@
+/*
+ * Assignment (material-icons/Assignment@0.0.32)
+ *
+ * Learn More: https://www.framer.com/asset-urls
+ */
+
+export * from "/f/modules/UYzQcCYOObZ2PKUZwA5G/2AvHtZsoOfCaiSoxiwVg/Assignment.js"
+export { default } from "/f/modules/UYzQcCYOObZ2PKUZwA5G/2AvHtZsoOfCaiSoxiwVg/Assignment.js"

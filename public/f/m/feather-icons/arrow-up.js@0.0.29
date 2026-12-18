@@ -1,0 +1,8 @@
+/*
+ * arrow-up (feather-icons/arrow-up@0.0.29)
+ *
+ * Learn More: https://www.framer.com/asset-urls
+ */
+
+export * from "/f/modules/yqI7YyMxvX7jqhuJDG2d/pE4cv0qGIJPLnzmpC2r3/arrow-up.js"
+export { default } from "/f/modules/yqI7YyMxvX7jqhuJDG2d/pE4cv0qGIJPLnzmpC2r3/arrow-up.js"
