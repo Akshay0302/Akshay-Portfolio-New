@@ -39,3 +39,22 @@ console.log(log.join("\n"))
   const n = s.split(OLD).length - 1;
   if (n) { fs.writeFileSync(f, s.split(OLD).join(NEW)); console.log("slider handle icon patched:", n); }
 }
+
+// 4. Smooth first paint: Framer's server HTML only has the heading text; nav and tiles appear after JS loads.
+//    Keep the page invisible until the nav and first-screen images are ready, then fade in (0.6s). Failsafe 4s.
+{
+  const MARK = "<!--ab-fade-->";
+  const SNIP = MARK + `<style>html.ab-wait #main{opacity:0}#main{transition:opacity .6s ease}</style><noscript><style>html.ab-wait #main{opacity:1!important}</style></noscript><script>(function(){var d=document.documentElement;d.classList.add("ab-wait");var done=false,t0=Date.now();function show(){if(done)return;done=true;requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.remove("ab-wait")})})}function ready(){if(!document.querySelector("nav a[href]"))return false;var im=document.images;for(var i=0;i<im.length;i++){var r=im[i].getBoundingClientRect();if(r.width>0&&r.top<innerHeight&&r.bottom>0&&!(im[i].complete&&im[i].naturalWidth>0))return false}return true}var iv=setInterval(function(){if(ready()||Date.now()-t0>4000){clearInterval(iv);show()}},60);window.addEventListener("pageshow",function(e){if(e.persisted)show()})})()</script>`;
+  const fs2 = await import("fs"), path2 = await import("path");
+  let n = 0;
+  for (const f of fs2.readdirSync("public")) {
+    if (!f.endsWith(".html")) continue;
+    const p = path2.join("public", f); let s = fs2.readFileSync(p, "utf8");
+    if (s.includes(MARK) || s.includes("data-ab-static") || !s.includes("</head>")) continue;
+    fs2.writeFileSync(p, s.replace("</head>", SNIP + "</head>")); n++;
+  }
+  if (n) console.log("fade-in added to", n, "pages");
+}
+
+// 5. Lucid case study page (rebuilt from build-lucid.mjs so a re-crawl never overwrites it)
+await import("./build-lucid.mjs");

@@ -1,0 +1,233 @@
+// Generates public/lucid-motors.html: the Lucid case study, in the same format as Park+ and BMW.
+// Static page (no Framer runtime). Copy lives in this file.
+import fs from "fs";
+const fonts = fs.readFileSync("lucid-fonts.css", "utf8");
+const logo = fs.readFileSync("overrides/lucid-logo.svg", "utf8").replace(/ style="[^"]*"/, ' class="logo"');
+
+const meta = [
+  ["Timeline", "June 2025 – Present"],
+  ["Role", "Product Designer II"],
+  ["Team", "Engineering, Product, Localization"],
+  ["Deliverables", "UX design, interaction flows, Figma libraries"],
+];
+
+const work = [
+  { tag: "Air", title: "Air UX 3.0", img: "/f/lucid/air-ux.webp",
+    p: ["Elevating Lucid Air’s in-car experience with Air UX 3.0.",
+        "I worked with the localization team and Engineering to confirm that KSA behaviors match the approved design documentation. I unblocked developers, supported the implementation of my owned features, and raised UX gaps early."],
+    link: ["Read the full article", "https://lucidmotors.com/stories/lucid-air-ux-3-0"] },
+  { tag: "Mobile app", title: "Lucid Mobile App", img: "/f/lucid/mobile-app.webp",
+    p: ["I own the Lucid mobile toolkit and the majority of in-app features, including Service Scheduling and the overall interface.",
+        "I also keep the design system up to date, support cross-functional teams, and created new layouts for foldable devices so the app stays efficient across screen ratios."],
+    link: ["View the Lucid App guide", "https://lucidmotors.com/knowledge/ownership/lucid-app/the-basics/the-lucid-app"] },
+  { tag: "Gravity", title: "Gravity new release", img: "/f/lucid/gravity.webp",
+    p: ["I designed Navigation and many more products for the Gravity release.",
+        "I work with the navigation engineering team and the product manager, review the work at every step, and keep the navigation library in Figma up to date as the source of truth."],
+    link: ["Read the full article", "https://lucidmotors.com/stories/lucid-gravity-ux-3-6"] },
+];
+
+const contributions = [
+  ["Midsize SOP UX delivery", "Delivered UX designs for CarPlay, Android Auto, CAAS and Phone. For each feature I own, I defined the tasks and interaction flows and covered the required use cases. I aligned stakeholders early and updated designs whenever UX gaps surfaced, which reduced late-stage rework."],
+  ["CarPlay and Android Auto certification", "Made sure the designs were complete and aligned across stakeholders so certification could go smoothly. When feedback came in, I clarified design intent and updated the documentation to resolve it."],
+  ["CAAS Phase 1", "Worked closely with Engineering during implementation. I clarified design intent, helped resolve UX issues and gave development support whenever it was needed."],
+  ["Navigation ownership", "Started owning Navigation mid-year, then took over the feature fully. I work with the navigation engineering team and the product manager to refine the experience, and I keep the navigation library and source of truth in Figma accurate for Midsize SOP and engineers."],
+  ["Mobile and foldable", "Prepared mobile feature designs for Midsize and created new layouts for foldable devices. They keep the app efficient across different screen ratios and device types."],
+  ["Air and Gravity", "Worked with the localization team and Engineering to confirm that KSA behaviors match the approved design documentation. I unblocked developers and raised UX gaps and inconsistencies early."],
+  ["AI-built configurator", "Proposed automating our manual back-and-forth with Engineering. Using their code, I built a configurator in-house with AI. It removed repeated handoffs and lets the design team iterate faster without waiting on Engineering."],
+];
+
+const photos = [
+  ["/f/lucid/photo-1.webp", ""], ["/f/lucid/photo-2.webp", ""], ["/f/lucid/photo-3.webp", ""],
+  ["/f/lucid/skyline.webp", "Shot on iPhone by Akshay"],
+];
+
+const others = [
+  ["Park+", "/Car-servicing", "/f/images/jIs1Vw8OWJedzJ55Qbh5afYJanU~q~scale-down-to=1600.png"],
+  ["BMW", "/bmw-case-study", "/f/images/1RSBnrURR79qM4GgbewDw5tcf3Q~q~scale-down-to=800.webp"],
+  ["Aegis", "/aegis", "/f/images/xndZkrpiPfbwTQ9cvmnwws3VLE~q~scale-down-to=800.png"],
+  ["AirGlide", "/airglide", "/f/images/rvO2y9yi2kgjxMx0JDoZnfYK7Y~q~scale-down-to=800.jpg"],
+  ["RealSense", "/realsense-xr", "/f/images/vxye3ZkFbpUb2zOaS3WlE1iLYGI~q~scale-down-to=800.webp"],
+  ["360 Delivery", "/360-Delivery", "/f/images/4lQWKtDaAymxN58NUDJdG1az1UA~q~scale-down-to=1024.png"],
+  ["Travel", "/travel-website-redesign", "/f/images/iJrghARjj5pU854e9PjwpYGya3U~q~scale-down-to=800.webp"],
+  ["BVAM", "/backpack-website-design", "/f/images/9ImvSn4kuNDPvtU2qY5kaqfc~q~scale-down-to=800.png"],
+  ["EZ Brush", "/EZ-Brush", "/f/images/zoZZCUmXAeVa21yZwmFuCABwmoQ~q~scale-down-to=1600.webp"],
+  ["Festive Theme", "/Festive-theme-UI", "/f/images/jIs1Vw8OWJedzJ55Qbh5afYJanU~q~scale-down-to=1600.png"],
+];
+
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const sec = (n, tag, title, sub, inner, cls = "") => `
+<section class="sec ${cls}"><div class="wrap"><p class="eyebrow">${n} — ${tag}</p><h2>${title}</h2>${sub ? `<p class="sub">${sub}</p>` : ""}${inner}</div></section>`;
+
+const html = `<!DOCTYPE html>
+<html lang="en" data-ab-static>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lucid Motors – Akshay Bhatnagar Portfolio</title>
+<meta name="description" content="Product Designer II at Lucid Motors: in-car and mobile app experiences for Lucid Air, Gravity and the Lucid app.">
+<script>try{if(localStorage.getItem("ab-theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
+<style>
+${fonts}
+:root{--bg:#fff;--fg:#000;--mute:#6c6c70;--line:#e5e5ea;--band:#f2f2f7;--blue:#1c8aff;--pill:#e5e5ea}
+html.dark{--bg:#121212;--fg:#fff;--mute:#999;--line:#2c2c2e;--band:#1a1a1a;--pill:#3a3a3c}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:"DM Sans",system-ui,sans-serif;font-size:21px;line-height:1.4;-webkit-font-smoothing:antialiased;opacity:0;animation:in .6s ease .05s forwards}
+@keyframes in{to{opacity:1}}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1440px;margin:0 auto;padding:0 96px}
+/* nav */
+nav.top{position:fixed;inset:0 0 auto 0;height:72px;z-index:20;display:flex;align-items:center;justify-content:flex-end;gap:24px;padding:0 96px;font-family:"IBM Plex Mono",monospace;font-size:16px;color:#fff;transition:background .25s,color .25s}
+nav.top.solid{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);color:var(--fg)}
+nav.top a{text-decoration:none}
+nav.top .links{display:flex;gap:24px}
+.prog{position:fixed;top:71px;left:0;height:2px;background:var(--blue);width:0;z-index:21}
+.tg{width:46px;height:28px;border-radius:14px;background:var(--pill);border:0;padding:3px;cursor:pointer;display:flex;align-items:center}
+.tg i{width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;display:grid;place-items:center;transition:transform .25s;color:#ff9f0a;font-style:normal;font-size:13px;line-height:1}
+html.dark .tg i{transform:translateX(18px);color:#5e5ce6}
+.burger{display:none;background:none;border:0;color:inherit;width:32px;height:32px;cursor:pointer}
+.burger span{display:block;height:2px;background:currentColor;margin:6px 4px}
+/* hero */
+.hero{position:relative;height:100vh;min-height:560px;background:#111 center/cover url(/f/lucid/hero.jpg)}
+.hero .logo{position:absolute;left:50%;bottom:48px;transform:translateX(-50%);width:clamp(150px,12vw,190px);height:auto}
+/* header */
+.head{padding:64px 0 0}
+h1{font-family:Inter,sans-serif;font-weight:600;font-size:52px;line-height:1.1;letter-spacing:-.04em}
+.tag{font-weight:600;margin-top:24px}
+.hgrid{display:grid;grid-template-columns:1fr 461px;gap:50px;margin-top:40px}
+.hgrid p+p{margin-top:12px}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:40px 20px;align-content:start}
+.lbl,.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;line-height:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.meta dd{margin-top:3px}
+.nda{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);color:var(--mute)}
+.video{margin-top:32px;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000}
+.video iframe{width:100%;height:100%;border:0}
+/* sections */
+.sec{padding:72px 0 0}
+.sec .wrap>.eyebrow{border-top:1px solid var(--line);padding-top:53px}
+h2{font-family:Inter,sans-serif;font-weight:600;font-size:43px;line-height:1.05;letter-spacing:-.04em;margin-top:10px}
+.sub{font-weight:600;margin-top:16px}
+.body{margin-top:12px;max-width:760px}
+.body p+p{margin-top:12px}
+/* zig-zag */
+.zz{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:56px}
+.zz:nth-of-type(even) .zt{order:2}
+.zz img{width:100%;border-radius:16px;aspect-ratio:3/2;object-fit:cover}
+.zz .t2{font-family:Inter,sans-serif;font-weight:600;font-size:43px;line-height:1.05;letter-spacing:-.04em;margin-top:10px}
+.zz p.b{margin-top:16px}
+.zz a.l{display:inline-block;margin-top:20px;color:var(--blue);font-weight:600;text-decoration:none}
+.zz a.l:hover{text-decoration:underline}
+/* list */
+.rows{margin-top:40px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:340px 1fr;gap:48px;padding:28px 0;border-bottom:1px solid var(--line)}
+.row b{font-weight:600}
+/* photos */
+.photos{display:grid;gap:24px;margin-top:40px}
+.photos figure img{width:100%;border-radius:16px}
+.photos figcaption{margin-top:10px;font-size:16px;color:var(--mute)}
+/* other projects */
+.others{margin-top:120px;background:var(--band);padding:96px 0 80px}
+.others .lab{padding:0 48px;font-size:14px;letter-spacing:.02em;text-transform:uppercase;color:var(--mute)}
+.strip{display:flex;gap:30px;overflow-x:auto;scroll-snap-type:x mandatory;padding:36px 48px 8px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip a{flex:0 0 440px;scroll-snap-align:start;text-decoration:none}
+.strip img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.strip span{display:block;margin-top:8px;font-family:"IBM Plex Mono",monospace;font-size:18px}
+footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:80px 96px;color:var(--mute);font-size:18px}
+footer a.in{background:var(--blue);color:#fff;text-decoration:none;font-weight:600;font-size:22px;padding:11px 30px;border-radius:30px}
+footer .cr a{color:var(--blue);text-decoration:none}
+.top-btn{position:fixed;right:96px;bottom:32px;width:48px;height:48px;border-radius:50%;background:var(--pill);display:grid;place-items:center;text-decoration:none;opacity:0;pointer-events:none;transition:opacity .25s;z-index:15}
+.top-btn.on{opacity:1;pointer-events:auto}
+/* tablet */
+@media (max-width:1100px){
+ .wrap{padding:0 64px}nav.top{padding:0 64px}footer{padding:64px}.top-btn{right:64px}
+ .hgrid{grid-template-columns:1fr}.zz{gap:32px}.row{grid-template-columns:240px 1fr;gap:32px}
+ .strip a{flex-basis:380px}
+}
+/* phone */
+@media (max-width:767px){
+ body{font-size:17px}
+ .wrap{padding:0 16px}nav.top{padding:0 16px}footer{padding:48px 16px;flex-direction:column;align-items:flex-start}.top-btn{right:16px}
+ nav.top .links{display:none}.burger{display:block}
+ nav.top.open{background:var(--bg);color:var(--fg);height:100vh;align-items:flex-start;padding-top:20px;flex-wrap:wrap;align-content:flex-start}
+ nav.top.open .links{display:flex;flex-direction:column;gap:24px;width:100%;font-size:28px;margin-top:48px;order:5}
+ .hero{height:56vh;min-height:360px}
+ .head{padding-top:40px}
+ h1{font-size:34px}h2,.zz .t2{font-size:34px}
+ .hgrid{margin-top:24px}.meta{gap:32px 16px}
+ .sec{padding-top:48px}.sec .wrap>.eyebrow{padding-top:36px}
+ .zz{grid-template-columns:1fr;gap:20px;margin-top:40px}.zz:nth-of-type(even) .zt{order:0}
+ .row{grid-template-columns:1fr;gap:8px;padding:20px 0}
+ .others{padding:64px 0 56px;margin-top:80px}.others .lab{padding:0 16px}.strip{padding:28px 16px 8px;gap:20px}.strip a{flex-basis:280px}.strip span{font-size:16px}
+ footer .cr{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){body{animation:none;opacity:1}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav class="top" id="nav" aria-label="Main navigation">
+ <div class="links"><a href="/work">Work</a><a href="/visuals">Visuals</a><a href="/about">About</a><a href="/f/assets/3zUuozTahW7QdlcsWxtuOW30gc.pdf">Resume</a></div>
+ <button class="tg" id="tg" aria-label="Toggle light and dark mode"><i>☀</i></button>
+ <button class="burger" id="bg" aria-label="Menu"><span></span><span></span></button>
+</nav>
+<div class="prog" id="prog"></div>
+
+<header class="hero" role="img" aria-label="Lucid Air driving through the desert">${logo}</header>
+
+<main>
+<section class="head"><div class="wrap">
+ <h1>Lucid Motors</h1>
+ <p class="tag">Designing in-car and mobile app experiences for Lucid, with a focus on RTL (right-to-left) design.</p>
+ <div class="hgrid">
+  <div class="body" style="margin:0;max-width:680px">
+   <p>Lucid Motors is a California-based automotive startup developing some of the world’s leading electric vehicles.</p>
+   <p>I joined as a Product Designer II in June 2025. I design for the in-car screens and the Lucid mobile app, and I work with Engineering, Product and Localization to take features from idea to release.</p>
+  </div>
+  <dl class="meta">${meta.map(([k, v]) => `<div><dt class="lbl">${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+ </div>
+ <p class="nda">All the products shown here are under NDA. Please watch the walkthrough below of the latest UX refresh our team worked on.</p>
+ <div class="video"><iframe src="https://www.youtube.com/embed/MsUjp7sQyLI?iv_load_policy=3&rel=0&modestbranding=1&playsinline=1" title="Lucid Gravity software 3.6 walkthrough" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+</div></section>
+
+${sec("01", "Journey", "How my year at Lucid unfolded", "From joining Midsize SOP to owning Navigation", `
+<div class="zz"><div class="zt"><div class="body" style="margin:0">
+<p>I joined Lucid in June 2025 as a Product Designer II. My first big delivery was UX for Midsize SOP across CarPlay, Android Auto, CAAS and Phone.</p>
+<p>Partway through the year I started owning Navigation, then took the feature over fully. From there the work grew to mobile and foldable layouts, the Air and Gravity releases, and a configurator we built in-house with AI.</p></div></div>
+<img src="/f/lucid/portrait.webp" alt="Akshay at the Lucid showroom" loading="lazy" style="aspect-ratio:4/3;object-position:50% 20%"></div>`)}
+
+${sec("02", "Working style", "Moving fast without losing the thread", "Close deadlines, early alignment, clear documentation", `
+<div class="body"><p>Work at Lucid moves quickly and deadlines are tight. I stay on point by aligning stakeholders early, defining the task and the flow before I design screens, and updating designs the moment a UX gap shows up. That reduced late-stage rework.</p>
+<p>I keep Figma files and documentation accurate so engineers can rely on them. I answer engineering questions quickly and raise issues early.</p></div>`)}
+
+${sec("03", "Work", "Selected work", "Air, the Lucid app and Gravity", work.map(w => `
+<div class="zz"><div class="zt"><p class="eyebrow">${w.tag}</p><h3 class="t2">${w.title}</h3>${w.p.map((t, i) => `<p class="b"${i === 0 ? ' style="font-weight:600"' : ""}>${t}</p>`).join("")}<a class="l" href="${w.link[1]}" target="_blank" rel="noopener">${w.link[0]} →</a></div><img src="${w.img}" alt="${w.title}" loading="lazy"></div>`).join(""))}
+
+${sec("04", "Contributions", "What I contributed", "Across the whole year", `<div class="rows">${contributions.map(([k, v]) => `<div class="row"><b>${k}</b><p>${v}</p></div>`).join("")}</div>`)}
+
+${sec("05", "Collaboration", "Working across teams", "Engineering, Product, Localization and stakeholders", `
+<div class="body"><p>Most of my work happens next to other teams. With Engineering I clarify design intent during implementation and certification. With the product manager I refine Navigation. With the localization team I check regional behavior against the approved designs.</p>
+<p>Stakeholders stay current because I review the work with them at every step.</p></div>`)}
+
+${sec("06", "Growth", "What I’m building next", "Prototyping and AI in the design workflow", `
+<div class="body"><p>I have built foundational prototyping skills and use basic techniques early, so I can test ideas sooner and explain them more clearly. I am also learning what AI can and cannot do through hands-on experiments, and I apply it where it makes my workflow faster.</p>
+<p>Next, I will keep refining the products with Engineering and the product manager, maintain the Figma for Midsize SOP, and finalize the mobile and foldable designs for Midsize readiness.</p></div>`)}
+
+${sec("07", "Photos", "Lucid in pictures", "", `<div class="photos">${photos.map(([s, c]) => `<figure><img src="${s}" alt="${c || "Lucid"}" loading="lazy">${c ? `<figcaption>${c}</figcaption>` : ""}</figure>`).join("")}</div>`)}
+</main>
+
+<section class="others"><p class="lab">Other projects</p><div class="strip">${others.map(([n, h, i]) => `<a href="${h}"><img src="${i}" alt="${n}" loading="lazy"><span>${n}</span></a>`).join("")}</div></section>
+<footer><p class="cr">Designed by <a href="/about">Akshay Bhatnagar</a> &nbsp;·&nbsp; Built in <a href="https://www.framer.com" target="_blank" rel="noopener">Framer</a> &nbsp;·&nbsp; ©MyPortfolio</p><a class="in" href="https://www.linkedin.com/in/akshay-bhatnagar03/" target="_blank" rel="noopener">Linkedin</a></footer>
+<a class="top-btn" id="up" href="#" aria-label="Back to top">↑</a>
+<script>
+(function(){var h=document.documentElement,nav=document.getElementById("nav"),p=document.getElementById("prog"),up=document.getElementById("up");
+function s(){var y=scrollY,m=h.scrollHeight-innerHeight;p.style.width=(m>0?y/m*100:0)+"%";nav.classList.toggle("solid",y>innerHeight*.8||nav.classList.contains("open"));up.classList.toggle("on",y>600)}
+addEventListener("scroll",s,{passive:true});s();
+document.getElementById("tg").onclick=function(){var d=h.classList.toggle("dark");try{localStorage.setItem("ab-theme",d?"dark":"light")}catch(e){}};
+document.getElementById("bg").onclick=function(){nav.classList.toggle("open");s()};
+nav.querySelectorAll(".links a").forEach(function(a){a.onclick=function(){nav.classList.remove("open")}});
+up.onclick=function(e){e.preventDefault();scrollTo({top:0})};
+})();
+</script>
+</body></html>`;
+fs.writeFileSync("public/lucid-motors.html", html);
+console.log("lucid-motors.html written", (html.length / 1024) | 0, "KB");
