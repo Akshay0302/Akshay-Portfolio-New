@@ -58,3 +58,23 @@ console.log(log.join("\n"))
 
 // 5. Lucid case study page (rebuilt from build-lucid.mjs so a re-crawl never overwrites it)
 await import("./build-lucid.mjs");
+
+// 6. Nav tab "Visuals" is now "Play" (label only; the URL stays /visuals). Year is removed from the case-study header.
+{
+  const fs3 = await import("fs"), path3 = await import("path");
+  const S = "public/f/sites/KsjGLEP6poLIRVufn7sHy/";
+  const edit = (file, pairs) => {
+    if (!fs3.existsSync(file)) return;
+    let s = fs3.readFileSync(file, "utf8"), n = 0;
+    for (const [a, b] of pairs) { const c = s.split(a).length - 1; if (c) { s = s.split(a).join(b); n += c; } }
+    if (n) { fs3.writeFileSync(file, s); console.log("renamed/edited", n, "in", path3.basename(file)); }
+  };
+  for (const f of fs3.readdirSync("public").filter(f => f.endsWith(".html")))
+    edit("public/" + f, [["Visuals</span></p>", "Play</span></p>"], ["Visuals</h1>", "Play</h1>"], ['<a href="/visuals">Visuals</a>', '<a href="/visuals">Play</a>']]);
+  for (const f of fs3.readdirSync(S).filter(f => f.endsWith(".mjs"))) {
+    if (f.startsWith("shared-lib")) edit(S + f, [["diiPXt8iL:`Visuals`", "diiPXt8iL:`Play`"]]);
+    if (f.startsWith("mO8xA75dwL3s")) edit(S + f, [["defaultProps={title:`Visuals`", "defaultProps={title:`Play`"], ["defaultValue:`Visuals`", "defaultValue:`Play`"], ["title:`Visuals`,width:`100%`", "title:`Play`,width:`100%`"]]);
+    if (f.startsWith("kWbyZmRIw")) edit(S + f, [["title||`Visuals`", "title||`Play`"]]);
+    if (f.startsWith("CaseHeader")) edit(S + f, [["[`Year`,x],", ""]]);
+  }
+}

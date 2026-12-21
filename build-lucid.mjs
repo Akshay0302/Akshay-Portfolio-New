@@ -166,7 +166,7 @@ footer .cr a{color:var(--blue);text-decoration:none}
 </head>
 <body>
 <nav class="top" id="nav" aria-label="Main navigation">
- <div class="links"><a href="/work">Work</a><a href="/visuals">Visuals</a><a href="/about">About</a><a href="/f/assets/3zUuozTahW7QdlcsWxtuOW30gc.pdf">Resume</a></div>
+ <div class="links"><a href="/work">Work</a><a href="/visuals">Play</a><a href="/about">About</a><a href="/f/assets/3zUuozTahW7QdlcsWxtuOW30gc.pdf">Resume</a></div>
  <button class="tg" id="tg" aria-label="Toggle light and dark mode"><i>☀</i></button>
  <button class="burger" id="bg" aria-label="Menu"><span></span><span></span></button>
 </nav>
