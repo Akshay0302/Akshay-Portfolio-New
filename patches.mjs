@@ -135,7 +135,7 @@ await import("./build-lucid.mjs");
   const fs8 = await import("fs");
   let n = 0;
   for (const f of fs8.readdirSync("public")) {
-    if (!f.endsWith(".html") || ["index.html", "lucid-motors.html", "work.html", "about.html", "contact.html", "visuals.html"].includes(f)) continue;
+    if (!f.endsWith(".html") || ["index.html", "lucid-motors.html", "work.html", "contact.html"].includes(f)) continue;
     const p = "public/" + f, s = fs8.readFileSync(p, "utf8");
     if (s.includes(MARK) || s.includes("data-ab-static") || !s.includes("</head>")) continue;
     fs8.writeFileSync(p, s.replace("</head>", SNIP + "</head>")); n++;
@@ -145,10 +145,11 @@ await import("./build-lucid.mjs");
 
 // 11. Phone menu drawer: edge to edge, sticky at the top, header row (logo, toggle, cross) stays put, links drop down left-aligned with the logo.
 {
-  const MARK = "<!--ab-drawer2-->";
+  const MARK = "<!--ab-drawer4-->";
   const V = ".framer-CtXdg.framer-v-1c39z5n";
   const CSS = MARK + `<style>@media(max-width:767px){${V}.framer-12442v1{width:100%!important;padding:0!important}` +
-    `${V} .framer-18yoazp{position:relative!important;width:100%!important;align-items:flex-start!important;gap:4px!important;padding:0 16px 20px!important;border-radius:0 0 24px 24px!important;background:var(--token-370a7263-3c52-4384-bfa1-6e00d5c8156d,#fff)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 14px 30px rgba(0,0,0,.14)!important}` +
+    `${V} .framer-18yoazp{position:relative!important;width:100%!important;align-items:flex-start!important;gap:4px!important;padding:0 16px 20px!important;border-radius:0 0 24px 24px!important;background:var(--token-370a7263-3c52-4384-bfa1-6e00d5c8156d,#fff)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 18px 24px -14px rgba(0,0,0,.2)!important}` +
+    `${V} .framer-18yoazp::after{display:none!important;border:0!important}` +
     `${V} .framer-17qcymg{padding:0!important;height:56px!important;gap:0!important}` +
     `${V} .framer-i8o9xv-container{position:absolute!important;top:14px!important;right:64px!important;order:0!important}` +
     `${V} .framer-168xt0o-container,${V} .framer-veipwj-container,${V} .framer-vu8x87-container,${V} .framer-12to0av-container{align-self:flex-start!important}${V} .framer-168xt0o-container,${V} .framer-veipwj-container,${V} .framer-vu8x87-container,${V} .framer-12to0av-container{margin-left:5px!important}` +
@@ -174,7 +175,7 @@ await import("./build-lucid.mjs");
   const fs10 = await import("fs");
   let n = 0;
   for (const f of fs10.readdirSync("public")) {
-    if (!f.endsWith(".html") || ["index.html", "lucid-motors.html", "work.html", "about.html", "contact.html", "visuals.html"].includes(f)) continue;
+    if (!f.endsWith(".html") || ["index.html", "lucid-motors.html", "work.html", "contact.html"].includes(f)) continue;
     const p = "public/" + f, s = fs10.readFileSync(p, "utf8");
     if (s.includes(MARK) || s.includes("data-ab-static") || !s.includes("</head>")) continue;
     fs10.writeFileSync(p, s.replace("</head>", CSS + "</head>")); n++;
@@ -294,4 +295,17 @@ await import("./build-lucid.mjs");
     fs16.writeFileSync(p, h.replace("</head>", CSS + "</head>")); n++;
   }
   if (n) console.log("role-row spacing added to", n, "pages");
+}
+
+// 16. iPhone/iPad ignore web-page volume control (and YouTube's setVolume), so the Play page volume row can't work there. Hide it on iOS only.
+{
+  const fs17 = await import("fs");
+  const SNIP = '<!--ab-ios-vol--><script>(function(){var u=navigator.userAgent;if(/iP(hone|ad|od)/.test(u)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))document.documentElement.classList.add("ab-ios")})()</script><style>html.ab-ios div:has(>input[aria-label="Volume"]){display:none!important}</style>';
+  let n = 0;
+  for (const f of ["visuals", "about"]) {
+    const p = "public/" + f + ".html"; const h = fs17.readFileSync(p, "utf8");
+    if (h.includes("<!--ab-ios-vol-->")) continue;
+    fs17.writeFileSync(p, h.replace("</head>", SNIP + "</head>")); n++;
+  }
+  if (n) console.log("iOS volume row hidden on", n, "pages");
 }
