@@ -222,3 +222,76 @@ await import("./build-lucid.mjs");
   if (h2 !== h) { fs14.writeFileSync("public/backpack-website-design.html", h2); n++; }
   if (n) console.log("roles applied in", n, "files");
 }
+
+
+// 15. Roles for RealSense (Lead Product Designer) and every Park+ project (Product Designer II).
+//     RealSense and Car Servicing use the shared Case header; EZ Brush / Park+ Home / Festive Theme get a Role row cloned from their own first text section.
+{
+  const fs15 = await import("fs"), path15 = await import("path");
+  const dir = fs15.readdirSync("public/f/sites").map(d => path15.join("public/f/sites", d)).find(d => fs15.statSync(d).isDirectory());
+  const propJobs = [
+    ["category:`Extended reality`,client:``,deliverables:``,height:`100%`,id:`Mo7vjX6p7`,intro:``,layoutId:`Mo7vjX6p7`,name:`Case header`,role:``", "role:`Lead Product Designer`"],
+    ["layoutId:`W3UMaNYxg`,name:`Case header`,role:`Product Design + UX Design`", "layoutId:`W3UMaNYxg`,name:`Case header`,role:`Product Designer II`"],
+  ];
+  const rowPages = [["Smart Brush App", "Description"], ["App home page", "Description"], ["Festive theme UI", "Objective"]];
+  const ROLE = "Product Designer II";
+  const skip = (s, k) => { const q = s[k]; k++; while (s[k] !== q) { if (s[k] === "\\") k++; k++; } return k; };
+  const matchEnd = (s, i) => {
+    let depth = 0;
+    for (let k = i; k < s.length; k++) {
+      const c = s[k];
+      if (c === "`" || c === '"' || c === "'") { k = skip(s, k); continue; }
+      if (c === "{" || c === "[" || c === "(") depth++;
+      else if (c === "}" || c === "]" || c === ")") { depth--; if (depth === 0) return k; }
+    }
+    return -1;
+  };
+  const splitTop = (s) => { const parts = []; let depth = 0, from = 0; for (let k = 0; k < s.length; k++) { const c = s[k]; if (c === "`" || c === '"' || c === "'") { k = skip(s, k); continue; } if (c === "{" || c === "[" || c === "(") depth++; else if (c === "}" || c === "]" || c === ")") depth--; else if (c === "," && depth === 0) { parts.push(s.slice(from, k)); from = k + 1; } } parts.push(s.slice(from)); return parts; };
+  let n = 0;
+  for (const f of fs15.readdirSync(dir)) {
+    if (!f.endsWith(".mjs")) continue;
+    const p = path15.join(dir, f); let s = fs15.readFileSync(p, "utf8"), t = s;
+    for (const [a, b] of propJobs) if (t.includes(a)) t = t.replace(a, b);
+    const pg = rowPages.find(r => t.includes("children:`" + r[0] + "`"));
+    if (pg && !t.includes("ab-role-row") && t.split("children:`" + pg[1] + "`").length === 2) {
+      const d = t.indexOf("children:`" + pg[1] + "`");
+      const nm = t.lastIndexOf('"data-framer-name":`Section`', d);
+      const callStart = t.lastIndexOf("/*#__PURE__*/ ", nm) + 14;
+      const paren = t.indexOf("(", callStart), end = matchEnd(t, paren);
+      if (nm > 0 && end > d) {
+        const orig = t.slice(callStart, end + 1);
+        let copy = orig.replace("children:`" + pg[1] + "`", "children:`Role`");
+        // find the paragraph text(s): every h4 (preset YckFIlg3V) text in the copy
+        const re = /"data-styles-preset":`YckFIlg3V`,style:\{[^{}]*\},children:`([^`]*)`/g;
+        const texts = [...new Set([...copy.matchAll(re)].map(m => m[1]))];
+        if (texts.length) {
+          copy = copy.split("children:`" + texts[0] + "`").join("children:`" + ROLE + "`");
+          // extra lines (Festive has two sentences plus a spacer): keep only the first element of the paragraph array
+          const arr = copy.indexOf("{children:[/*#__PURE__*/ a(`h4`");
+          if (arr > -1) {
+            const a0 = arr + 10, a1 = matchEnd(copy, a0);
+            const first = splitTop(copy.slice(a0 + 1, a1))[0];
+            copy = copy.slice(0, a0) + first + copy.slice(a1 + 1);
+          }
+          copy = copy.replace('"data-framer-name":`Section`', '"data-framer-name":`Section`,"data-ab-role-row":``');
+          t = t.slice(0, callStart) + copy + ", /*#__PURE__*/ " + orig + t.slice(end + 1) + "\n/* ab-role-row */";
+        }
+      }
+    }
+    if (t !== s) { fs15.writeFileSync(p, t); n++; }
+  }
+  if (n) console.log("roles (2) applied in", n, "files");
+}
+
+// 15b. Tighten the gap under the new Role row on EZ Brush / Park+ Home / Festive Theme (page gap is 120 / 64 / 40px).
+{
+  const fs16 = await import("fs");
+  const CSS = '<!--ab-role--><style>@media(min-width:1440px){[data-ab-role-row]{margin-bottom:-72px}}@media(min-width:768px) and (max-width:1439px){[data-ab-role-row]{margin-bottom:-24px}}</style>';
+  let n = 0;
+  for (const f of ["EZ-Brush", "Park+-App-homepage", "Festive-theme-UI"]) {
+    const p = "public/" + f + ".html"; let h = fs16.readFileSync(p, "utf8");
+    if (h.includes("<!--ab-role-->")) continue;
+    fs16.writeFileSync(p, h.replace("</head>", CSS + "</head>")); n++;
+  }
+  if (n) console.log("role-row spacing added to", n, "pages");
+}
