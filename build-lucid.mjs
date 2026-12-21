@@ -69,7 +69,7 @@ img{display:block;max-width:100%}
 .wrap{max-width:1440px;margin:0 auto;padding:0 96px}
 /* nav */
 nav.top{position:fixed;inset:0 0 auto 0;height:72px;z-index:20;display:flex;align-items:center;justify-content:flex-end;gap:24px;padding:0 96px;font-family:"IBM Plex Mono",monospace;font-size:16px;color:#fff;transition:background .25s,color .25s}
-nav.top.solid{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);color:var(--fg)}
+nav.top.solid{background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);color:var(--fg)}
 nav.top a{text-decoration:none}
 nav.top .links{display:flex;gap:24px}
 .prog{position:fixed;top:71px;left:0;height:2px;background:var(--blue);width:0;z-index:21}
@@ -79,7 +79,8 @@ html.dark .tg i{transform:translateX(18px);color:#5e5ce6}
 .burger{display:none;background:none;border:0;color:inherit;width:32px;height:32px;cursor:pointer}
 .burger span{display:block;height:2px;background:currentColor;margin:6px 4px}
 /* hero */
-.hero{position:relative;height:100vh;min-height:560px;background:#111 center/cover url(/f/lucid/hero.jpg)}
+.hero{position:relative;height:100vh;min-height:560px;overflow:hidden}
+.hero .hbg{position:absolute;inset:0;background:#111 center/cover url(/f/lucid/hero.jpg);transform-origin:50% 0;will-change:transform}
 .hero .logo{position:absolute;left:50%;bottom:48px;transform:translateX(-50%);width:clamp(150px,12vw,190px);height:auto}
 /* header */
 .head{padding:64px 0 0}
@@ -176,7 +177,7 @@ footer .cr a{color:var(--blue);text-decoration:none}
 </nav>
 <div class="prog" id="prog"></div>
 
-<header class="hero" role="img" aria-label="Lucid Air driving through the desert">${logo}</header>
+<header class="hero" role="img" aria-label="Lucid Air driving through the desert"><div class="hbg">${logo}</div></header>
 
 <main>
 <section class="head"><div class="wrap">
@@ -226,13 +227,14 @@ ${sec("07", "Walkthrough", "Software 3.6 walkthrough", "", `<div class="video"><
 <a class="top-btn" id="up" href="#" aria-label="Back to top">↑</a>
 <script>
 (function(){var h=document.documentElement,nav=document.getElementById("nav"),p=document.getElementById("prog"),up=document.getElementById("up");
-function s(){var y=scrollY,m=h.scrollHeight-innerHeight;p.style.width=(m>0?y/m*100:0)+"%";nav.classList.toggle("solid",y>innerHeight*.8||nav.classList.contains("open"));up.classList.toggle("on",y>600)}
+function s(){var y=scrollY,m=h.scrollHeight-innerHeight;p.style.width=(m>0?y/m*100:0)+"%";nav.classList.toggle("solid",y>8||nav.classList.contains("open"));up.classList.toggle("on",y>600)}
 addEventListener("scroll",s,{passive:true});s();
 document.getElementById("tg").onclick=function(){var d=h.classList.toggle("dark");try{localStorage.setItem("ab-theme",d?"dark":"light")}catch(e){}};
 document.getElementById("bg").onclick=function(){nav.classList.toggle("open");s()};
 nav.querySelectorAll(".links a").forEach(function(a){a.onclick=function(){nav.classList.remove("open")}});
 up.onclick=function(e){e.preventDefault();scrollTo({top:0})};
 })();
+(function(){var h=document.querySelector(".hero .hbg");if(!h||matchMedia("(prefers-reduced-motion:reduce)").matches)return;var box=h.parentNode,cur=1,tgt=1,raf=0;function calc(){var H=box.offsetHeight,p=Math.min(1,Math.max(0,scrollY/H));tgt=1-.22*p;if(!raf)raf=requestAnimationFrame(step)}function step(){cur+=(tgt-cur)*.18;if(Math.abs(tgt-cur)<.0005)cur=tgt;h.style.transform="scale("+cur.toFixed(4)+")";raf=cur===tgt?0:requestAnimationFrame(step)}addEventListener("scroll",calc,{passive:true});addEventListener("resize",calc);calc()})();
 (function(){if(!/[?&]edit\\b/.test(location.search))return;
 var SEL="h1,.tag,.hgrid p,.hgrid dd,.nda,h2,.sub,.body p,.zt .t2,.zt p.b,.row b,.row p,figcaption";
 var els=[].slice.call(document.querySelectorAll(SEL)),orig=els.map(function(e){return e.innerText.trim()}),KEY="lucid-edits-v1";

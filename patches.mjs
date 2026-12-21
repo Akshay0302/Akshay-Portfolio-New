@@ -78,3 +78,18 @@ await import("./build-lucid.mjs");
     if (f.startsWith("CaseHeader")) edit(S + f, [["[`Year`,x],", ""]]);
   }
 }
+
+// 7. Frosted nav bar: transparent at the top, frosted (blur + page colour) once you scroll down.
+{
+  const MARK = "<!--ab-nav2-->";
+  const SNIP = MARK + `<script>(function(){function up(e){while(e&&e!==document.body){var p=getComputedStyle(e).position;if((p==="fixed"||p==="sticky")&&e.getBoundingClientRect().height<140)return e;e=e.parentElement}return null}function bars(){var out=[],ns=document.querySelectorAll('nav[aria-label="Main navigation"]');for(var i=0;i<ns.length;i++){var b=up(ns[i]);if(b&&out.indexOf(b)<0)out.push(b)}var t=up(document.elementFromPoint(innerWidth/2,24));if(t&&out.indexOf(t)<0)out.push(t);return out}function apply(){var on=scrollY>8,c=(getComputedStyle(document.body).backgroundColor.match(/[\\d.]+/g)||[255,255,255]),col="rgba("+c[0]+","+c[1]+","+c[2]+",.78)",f=on?"blur(20px) saturate(1.6)":"none",b=bars();for(var i=0;i<b.length;i++){var s=b[i].style;s.transition="background-color .25s ease,backdrop-filter .25s ease,-webkit-backdrop-filter .25s ease";s.backgroundColor=on?col:"transparent";s.backdropFilter=f;s.webkitBackdropFilter=f}}addEventListener("scroll",apply,{passive:true});var n=0,iv=setInterval(function(){apply();if(++n>40)clearInterval(iv)},250)})()</script>`;
+  const fs4 = await import("fs");
+  let n = 0;
+  for (const f of fs4.readdirSync("public")) {
+    if (!f.endsWith(".html")) continue;
+    const p = "public/" + f; const s = fs4.readFileSync(p, "utf8");
+    if (s.includes(MARK) || s.includes("data-ab-static") || !s.includes("</head>")) continue;
+    fs4.writeFileSync(p, s.replace("</head>", SNIP + "</head>")); n++;
+  }
+  if (n) console.log("frosted nav added to", n, "pages");
+}
