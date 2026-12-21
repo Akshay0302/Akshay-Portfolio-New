@@ -203,7 +203,7 @@ ${sec("03", "Work", "Selected work", "Air, the Lucid app and Gravity", work.map(
 ${sec("04", "Contributions", "What I contributed", "Across the whole year", `
 <div class="body"><p>Contributed to mobile and in-car UX across multiple vehicle platforms, taking ownership of key features from design through implementation. Collaborated with Product, Engineering, and Localization teams to refine user experiences, maintain design consistency, support development, and resolve UX challenges.</p></div>
 <p class="sub" style="margin-top:40px">AI Workflows</p>
-<div class="body"><p>Integrated Figma, Claude, and MCP into my design process to accelerate prototyping, explore ideas, and streamline collaboration.</p></div>`)}
+<div class="body"><p>At Lucid Motors, I use AI-powered workflows combining Figma, Claude, and MCP to turn design ideas into interactive prototypes faster. This helps me explore concepts, refine interactions, and collaborate more efficiently with engineering teams.</p></div>`)}
 
 ${sec("05", "Collaboration", "Working across teams", "Engineering, Product, Localization and stakeholders", `
 <div class="body"><p>Most of my work happens next to other teams. With Engineering I clarify design intent during implementation and certification. With the product manager I refine Navigation. With the localization team I check regional behavior against the approved designs.</p>
