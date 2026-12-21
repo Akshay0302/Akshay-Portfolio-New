@@ -196,3 +196,29 @@ await import("./build-lucid.mjs");
   }
   if (n) console.log("priority/preload updated in", n, "pages");
 }
+
+// 14. Roles (given by Akshay). AirGlide and 360 Delivery pass `role` to the shared Case header; BVAM already has a Role tile.
+{
+  const fs14 = await import("fs"), path14 = await import("path");
+  const dir = fs14.readdirSync("public/f/sites").map(d => path14.join("public/f/sites", d)).find(d => fs14.statSync(d).isDirectory());
+  const jobs = [
+    ["category:`In-world interface design`,client:``,deliverables:``,height:`100%`,id:`B6Ev_XJsZ`,intro:``,layoutId:`B6Ev_XJsZ`,name:`Case header`,role:``", "role:`Lead Product Designer`"],
+    ["category:`Food delivery`,client:``,deliverables:``,height:`100%`,id:`i74i5KC5J`,intro:``,layoutId:`i74i5KC5J`,name:`Case header`,role:``", "role:`Product Designer`"],
+    ["children:`Product Design`})})}),className:`framer-yc3q6c`", "children:`Product and Bag Designer`})})}),className:`framer-yc3q6c`"],
+  ];
+  let n = 0;
+  for (const f of fs14.readdirSync(dir)) {
+    if (!f.endsWith(".mjs")) continue;
+    const p = path14.join(dir, f); let s = fs14.readFileSync(p, "utf8"), t = s;
+    for (const [a, b] of jobs) {
+      if (!t.includes(a)) continue;
+      const rep = a.startsWith("category:") ? a.replace(/role:``$/, b) : b;
+      t = t.replace(a, rep);
+    }
+    if (t !== s) { fs14.writeFileSync(p, t); n++; }
+  }
+  let h = fs14.readFileSync("public/backpack-website-design.html", "utf8");
+  const h2 = h.replace(/(<span[^>]*>)Product Design(<\/span>)/, "$1Product and Bag Designer$2");
+  if (h2 !== h) { fs14.writeFileSync("public/backpack-website-design.html", h2); n++; }
+  if (n) console.log("roles applied in", n, "files");
+}
