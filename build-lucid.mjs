@@ -79,9 +79,9 @@ html.dark .tg i{transform:translateX(18px);color:#5e5ce6}
 .burger{display:none;background:none;border:0;color:inherit;width:32px;height:32px;cursor:pointer}
 .burger span{display:block;height:2px;background:currentColor;margin:6px 4px}
 /* hero */
-.hero{position:relative;height:100vh;min-height:560px;overflow:hidden}
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden}
 .hero .hbg{position:absolute;inset:0;background:#111 center/cover url(/f/lucid/hero.jpg);transform-origin:50% 0;will-change:transform}
-.hero .logo{position:absolute;left:50%;bottom:48px;transform:translateX(-50%);width:clamp(150px,12vw,190px);height:auto}
+.hero .logo{position:absolute;left:50%;bottom:max(48px,5svh);z-index:2;transform:translateX(-50%);width:clamp(150px,12vw,190px);height:auto}
 /* header */
 .head{padding:64px 0 0}
 h1{font-family:Inter,sans-serif;font-weight:600;font-size:52px;line-height:1.1;letter-spacing:-.04em}
