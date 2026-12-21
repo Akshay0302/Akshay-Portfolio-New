@@ -352,3 +352,16 @@ await import("./build-lucid.mjs");
   }
   if (n) console.log("CD and cassette reels animated in", n, "file");
 }
+
+// 18. Resume PDF: the one-page resume replaces the old file (new filename, because /f/ is cached for a year).
+{
+  const fs19 = await import("fs"), path19 = await import("path");
+  const OLD = "3zUuozTahW7QdlcsWxtuOW30gc.pdf", NEW = "Akshay_Bhatnagar_Resume.pdf";
+  fs19.copyFileSync("overrides/" + NEW, "public/f/assets/" + NEW);
+  let n = 0;
+  const swap = p => { let s = fs19.readFileSync(p, "utf8"); if (s.includes(OLD)) { fs19.writeFileSync(p, s.split(OLD).join(NEW)); n++; } };
+  for (const f of fs19.readdirSync("public")) if (f.endsWith(".html")) swap(path19.join("public", f));
+  const dir = fs19.readdirSync("public/f/sites").map(d => path19.join("public/f/sites", d)).find(d => fs19.statSync(d).isDirectory());
+  for (const f of fs19.readdirSync(dir)) if (f.endsWith(".mjs")) swap(path19.join(dir, f));
+  if (n) console.log("resume link updated in", n, "files");
+}
