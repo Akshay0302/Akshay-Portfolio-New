@@ -189,13 +189,12 @@ footer .cr a{color:var(--blue);text-decoration:none}
   </div>
   <dl class="meta">${meta.map(([k, v]) => `<div><dt class="lbl">${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
  </div>
- <p class="nda">All the products shown here are under NDA. Please watch the walkthrough below of the latest UX refresh our team worked on.</p>
- <div class="video"><iframe src="https://www.youtube.com/embed/MsUjp7sQyLI?iv_load_policy=3&rel=0&modestbranding=1&playsinline=1" title="Lucid Gravity software 3.6 walkthrough" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+ <p class="nda">All the products shown here are under NDA. Please watch the walkthrough at the end of this page of the latest UX refresh our team worked on.</p>
 </div></section>
 
-${sec("01", "Journey", "How my year at Lucid unfolded", "From joining Midsize SOP to owning Navigation", `
+${sec("01", "Journey", "How my Journey at Lucid unfolded", "From joining Midsize SOP to owning Navigation", `
 <div class="zz"><div class="zt"><div class="body" style="margin:0">
-<p>I joined Lucid in June 2025 as a Product Designer II. My first big delivery was UX for Midsize SOP across CarPlay, Android Auto, CAAS and Phone.</p>
+<p>Since joining Lucid Motors in June 2025, I’ve contributed to UX across multiple vehicle platforms. My biggest contribution was establishing KSA RTL design guidelines, collaborating with Localization to create intuitive in-car experiences for Middle Eastern users. I also helped fellow designers apply these guidelines, ensuring consistency across projects.</p>
 <p>Partway through the year I started owning Navigation, then took the feature over fully. From there the work grew to mobile and foldable layouts, the Air and Gravity releases, and a configurator we built in-house with AI.</p></div></div>
 <img src="/f/lucid/portrait.webp" alt="Akshay at the Lucid showroom" loading="lazy" style="aspect-ratio:4/3;object-position:50% 20%"></div>`)}
 
@@ -218,6 +217,8 @@ ${sec("05", "Collaboration", "Working across teams", "Engineering, Product, Loca
 </div><aside class="pside"><img src="/f/lucid/team.webp" alt="Me with the Lucid design team at the showroom" loading="lazy"></aside></div>
 
 ${sec("06", "Photos", "Lucid in pictures", "", `<div class="photos">${photos.map(([s, c]) => `<figure><img src="${s}" alt="${c || "Lucid"}" loading="lazy">${c ? `<figcaption>${c}</figcaption>` : ""}</figure>`).join("")}</div>`)}
+
+${sec("07", "Walkthrough", "Software 3.6 walkthrough", "", `<div class="video"><iframe src="https://www.youtube.com/embed/MsUjp7sQyLI?iv_load_policy=3&rel=0&modestbranding=1&playsinline=1" title="Lucid Gravity software 3.6 walkthrough" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`)}
 </main>
 
 <section class="others"><p class="lab">Other projects</p><div class="strip">${others.map(([n, h, i]) => `<a href="${h}"><img src="${i}" alt="${n}" loading="lazy"><span>${n}</span></a>`).join("")}</div></section>
