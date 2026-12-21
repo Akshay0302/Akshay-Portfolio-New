@@ -26,15 +26,6 @@ const work = [
     link: ["Read the full article", "https://lucidmotors.com/stories/lucid-gravity-ux-3-6"] },
 ];
 
-const contributions = [
-  ["Midsize SOP UX delivery", "Delivered UX designs for CarPlay, Android Auto, CAAS and Phone. For each feature I own, I defined the tasks and interaction flows and covered the required use cases. I aligned stakeholders early and updated designs whenever UX gaps surfaced, which reduced late-stage rework."],
-  ["CarPlay and Android Auto certification", "Made sure the designs were complete and aligned across stakeholders so certification could go smoothly. When feedback came in, I clarified design intent and updated the documentation to resolve it."],
-  ["CAAS Phase 1", "Worked closely with Engineering during implementation. I clarified design intent, helped resolve UX issues and gave development support whenever it was needed."],
-  ["Navigation ownership", "Started owning Navigation mid-year, then took over the feature fully. I work with the navigation engineering team and the product manager to refine the experience, and I keep the navigation library and source of truth in Figma accurate for Midsize SOP and engineers."],
-  ["Mobile and foldable", "Prepared mobile feature designs for Midsize and created new layouts for foldable devices. They keep the app efficient across different screen ratios and device types."],
-  ["Air and Gravity", "Worked with the localization team and Engineering to confirm that KSA behaviors match the approved design documentation. I unblocked developers and raised UX gaps and inconsistencies early."],
-  ["AI-built configurator", "Proposed automating our manual back-and-forth with Engineering. Using their code, I built a configurator in-house with AI. It removed repeated handoffs and lets the design team iterate faster without waiting on Engineering."],
-];
 
 const photos = [
   ["/f/lucid/photo-1.webp", ""], ["/f/lucid/photo-2.webp", ""], ["/f/lucid/photo-3.webp", ""],
@@ -209,7 +200,10 @@ ${sec("02", "Working style", "Moving fast without losing the thread", "Close dea
 ${sec("03", "Work", "Selected work", "Air, the Lucid app and Gravity", work.map(w => `
 <div class="zz"><div class="zt"><p class="eyebrow">${w.tag}</p><h3 class="t2">${w.title}</h3>${w.p.map((t, i) => `<p class="b"${i === 0 ? ' style="font-weight:600"' : ""}>${t}</p>`).join("")}<a class="l" href="${w.link[1]}" target="_blank" rel="noopener">${w.link[0]} →</a></div><img src="${w.img}" alt="${w.title}" loading="lazy"></div>`).join(""))}
 
-${sec("04", "Contributions", "What I contributed", "Across the whole year", `<div class="rows">${contributions.map(([k, v]) => `<div class="row"><b>${k}</b><p>${v}</p></div>`).join("")}</div>`)}
+${sec("04", "Contributions", "What I contributed", "Across the whole year", `
+<div class="body"><p>Contributed to mobile and in-car UX across multiple vehicle platforms, taking ownership of key features from design through implementation. Collaborated with Product, Engineering, and Localization teams to refine user experiences, maintain design consistency, support development, and resolve UX challenges.</p></div>
+<p class="sub" style="margin-top:40px">AI Workflows</p>
+<div class="body"><p>Integrated Figma, Claude, and MCP into my design process to accelerate prototyping, explore ideas, and streamline collaboration.</p></div>`)}
 
 ${sec("05", "Collaboration", "Working across teams", "Engineering, Product, Localization and stakeholders", `
 <div class="body"><p>Most of my work happens next to other teams. With Engineering I clarify design intent during implementation and certification. With the product manager I refine Navigation. With the localization team I check regional behavior against the approved designs.</p>
