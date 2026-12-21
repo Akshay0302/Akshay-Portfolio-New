@@ -27,7 +27,7 @@
       ]
     },
     {
-      "source": "/f/sites/(.*)\\.ab[0-9a-f]+\\.mjs",
+      "source": "/f/sites/(.*\\.ab[0-9a-f]+\\.mjs)",
       "headers": [
         {
           "key": "Cache-Control",
