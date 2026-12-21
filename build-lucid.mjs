@@ -46,8 +46,8 @@ const others = [
 ];
 
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-const sec = (n, tag, title, sub, inner, cls = "") => `
-<section class="sec ${cls}"><div class="wrap"><p class="eyebrow">${n} — ${tag}</p><h2>${title}</h2>${sub ? `<p class="sub">${sub}</p>` : ""}${inner}</div></section>`;
+const sec = (n, tag, title, sub, inner, cls = "", w = "wrap") => `
+<section class="sec ${cls}"><div class="${w}"><p class="eyebrow">${n} — ${tag}</p><h2>${title}</h2>${sub ? `<p class="sub">${sub}</p>` : ""}${inner}</div></section>`;
 
 const html = `<!DOCTYPE html>
 <html lang="en" data-ab-static>
@@ -132,7 +132,7 @@ footer .cr a{color:var(--blue);text-decoration:none}
 /* tablet */
 @media (max-width:1100px){
  .wrap{padding:0 64px}nav.top{padding:0 64px}footer{padding:64px}.top-btn{right:64px}
- .hgrid{grid-template-columns:1fr}.zz{gap:32px}.row{grid-template-columns:240px 1fr;gap:32px}
+ .hgrid{grid-template-columns:1fr}.wrap.pin{grid-template-columns:1fr 300px;gap:40px}.zz{gap:32px}.row{grid-template-columns:240px 1fr;gap:32px}
  .strip a{flex-basis:380px}
 }
 /* phone */
@@ -148,10 +148,16 @@ footer .cr a{color:var(--blue);text-decoration:none}
  .hgrid{margin-top:24px}.meta{gap:32px 16px}
  .sec{padding-top:48px}.sec .wrap>.eyebrow{padding-top:36px}
  .zz{grid-template-columns:1fr;gap:20px;margin-top:40px}.zz:nth-of-type(even) .zt{order:0}
- .row{grid-template-columns:1fr;gap:8px;padding:20px 0}
+ .wrap.pin{display:block}.pin .pside{display:none}.pcol .sec:first-child .inner::after{content:"";display:block;margin-top:32px;aspect-ratio:16/9;border-radius:16px;background:center/cover url(/f/lucid/team.webp)}
  .others{padding:64px 0 56px;margin-top:80px}.others .lab{padding:0 16px}.strip{padding:28px 16px 8px;gap:20px}.strip a{flex-basis:280px}.strip span{font-size:16px}
  footer .cr{font-size:14px}
 }
+/* pinned side image */
+.pin{display:grid;grid-template-columns:1fr 440px;gap:64px;align-items:start}
+.pside{position:sticky;top:104px;padding-top:72px}
+.pside img{width:100%;border-radius:16px}
+.pin .sec .inner>.eyebrow,.sec .inner>.eyebrow{border-top:1px solid var(--line);padding-top:53px}
+.pin .body{max-width:none}
 /* edit mode (?edit) */
 .edbar{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;display:flex;gap:10px;align-items:center;background:#111;color:#fff;padding:10px 14px;border-radius:14px;font:500 14px "DM Sans",sans-serif;box-shadow:0 8px 30px #0006}
 .edbar button{background:#1c8aff;color:#fff;border:0;border-radius:9px;padding:8px 12px;font:600 14px "DM Sans",sans-serif;cursor:pointer}
@@ -200,14 +206,16 @@ ${sec("02", "Working style", "Moving fast without losing the thread", "Close dea
 ${sec("03", "Work", "Selected work", "Air, the Lucid app and Gravity", work.map(w => `
 <div class="zz"><div class="zt"><p class="eyebrow">${w.tag}</p><h3 class="t2">${w.title}</h3>${w.p.map((t, i) => `<p class="b"${i === 0 ? ' style="font-weight:600"' : ""}>${t}</p>`).join("")}<a class="l" href="${w.link[1]}" target="_blank" rel="noopener">${w.link[0]} →</a></div><img src="${w.img}" alt="${w.title}" loading="lazy"></div>`).join(""))}
 
+<div class="wrap pin"><div class="pcol">
 ${sec("04", "Contributions", "What I contributed", "Across the whole year", `
 <div class="body"><p>Contributed to mobile and in-car UX across multiple vehicle platforms, taking ownership of key features from design through implementation. Collaborated with Product, Engineering, and Localization teams to refine user experiences, maintain design consistency, support development, and resolve UX challenges.</p></div>
 <p class="sub" style="margin-top:40px">AI Workflows</p>
-<div class="body"><p>At Lucid Motors, I use AI-powered workflows combining Figma, Claude, and MCP to turn design ideas into interactive prototypes faster. This helps me explore concepts, refine interactions, and collaborate more efficiently with engineering teams.</p></div>`)}
+<div class="body"><p>At Lucid Motors, I use AI-powered workflows combining Figma, Claude, and MCP to turn design ideas into interactive prototypes faster. This helps me explore concepts, refine interactions, and collaborate more efficiently with engineering teams.</p></div>`, "", "inner")}
 
 ${sec("05", "Collaboration", "Working across teams", "Engineering, Product, Localization and stakeholders", `
 <div class="body"><p>Most of my work happens next to other teams. With Engineering I clarify design intent during implementation and certification. With the product manager I refine Navigation. With the localization team I check regional behavior against the approved designs.</p>
-<p>Stakeholders stay current because I review the work with them at every step.</p></div>`)}
+<p>Stakeholders stay current because I review the work with them at every step.</p></div>`, "", "inner")}
+</div><aside class="pside"><img src="/f/lucid/team.webp" alt="Me with the Lucid design team at the showroom" loading="lazy"></aside></div>
 
 ${sec("06", "Photos", "Lucid in pictures", "", `<div class="photos">${photos.map(([s, c]) => `<figure><img src="${s}" alt="${c || "Lucid"}" loading="lazy">${c ? `<figcaption>${c}</figcaption>` : ""}</figure>`).join("")}</div>`)}
 </main>
