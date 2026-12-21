@@ -65,16 +65,18 @@ a{color:inherit}
 img{display:block;max-width:100%}
 .wrap{max-width:1440px;margin:0 auto;padding:0 96px}
 /* nav */
-nav.top{position:fixed;inset:0 0 auto 0;height:72px;z-index:20;display:flex;align-items:center;justify-content:flex-end;gap:24px;padding:0 96px;font-family:"IBM Plex Mono",monospace;font-size:16px;color:#fff;transition:background .25s,color .25s}
+nav.top .ab{position:absolute;left:96px;top:-2px;width:74px;height:74px;display:block}nav.top .ab img{width:100%;height:100%;display:block}
+nav.top{position:fixed;inset:0 0 auto 0;height:70px;z-index:20;display:flex;align-items:center;justify-content:flex-end;gap:24px;padding:0 96px;font-family:"IBM Plex Mono",monospace;font-size:16px;color:#fff;transition:background .25s,color .25s}
 nav.top.solid{background:var(--bg);color:var(--fg)}
 nav.top a{text-decoration:none}
 nav.top .links{display:flex;gap:24px}
-.prog{position:fixed;top:71px;left:0;height:2px;background:var(--blue);width:0;z-index:21}
 .tg{width:46px;height:28px;border-radius:14px;background:var(--pill);border:0;padding:3px;cursor:pointer;display:flex;align-items:center}
 .tg i{width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;display:grid;place-items:center;transition:transform .25s;color:#ff9f0a;font-style:normal;font-size:13px;line-height:1}
 html.dark .tg i{transform:translateX(18px);color:#5e5ce6}
-.burger{display:none;background:none;border:0;color:inherit;width:32px;height:32px;cursor:pointer}
-.burger span{display:block;height:2px;background:currentColor;margin:6px 4px}
+.burger{display:none;background:none;border:0;color:inherit;width:24px;height:24px;padding:0;margin:0 4px 0 -4px;cursor:pointer;position:relative}
+.burger span{position:absolute;left:0;right:0;height:2px;background:currentColor;border-radius:1px;transition:transform .25s,opacity .2s}
+.burger span:nth-child(1){top:5px}.burger span:nth-child(2){top:11px}.burger span:nth-child(3){top:17px}
+nav.open .burger span:nth-child(1){top:11px;transform:rotate(45deg)}nav.open .burger span:nth-child(2){opacity:0}nav.open .burger span:nth-child(3){top:11px;transform:rotate(-45deg)}
 /* hero */
 .hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden}
 .hero .hbg{position:absolute;inset:0;background:#111 center/cover url(/f/lucid/hero.jpg);transform-origin:50% 0;will-change:transform}
@@ -129,14 +131,14 @@ footer .cr a{color:var(--blue);text-decoration:none}
 .top-btn.on{opacity:1;pointer-events:auto}
 /* tablet */
 @media (max-width:1100px){
- .wrap{padding:0 64px}nav.top{padding:0 64px}footer{padding:64px}.top-btn{right:64px}
+ .wrap{padding:0 64px}nav.top{padding:0 64px}nav.top .ab{left:64px}footer{padding:64px}.top-btn{right:64px}
  .hgrid{grid-template-columns:1fr}.wrap.pin{grid-template-columns:1fr 300px;gap:40px}.zz{gap:32px}.row{grid-template-columns:240px 1fr;gap:32px}
  .strip a{flex-basis:380px}
 }
 /* phone */
 @media (max-width:767px){
  body{font-size:17px}
- .wrap{padding:0 16px}nav.top{padding:0 16px}footer{padding:48px 16px;flex-direction:column;align-items:flex-start}.top-btn{right:16px}
+ .wrap{padding:0 16px}nav.top{padding:0 16px;height:56px}nav.top .ab{left:16px;top:2px;width:52px;height:52px}footer{padding:48px 16px;flex-direction:column;align-items:flex-start}.top-btn{right:16px}
  nav.top .links{display:none}.burger{display:block}
  nav.top.open{background:var(--bg);color:var(--fg);height:100vh;align-items:flex-start;padding-top:20px;flex-wrap:wrap;align-content:flex-start}
  nav.top.open .links{display:flex;flex-direction:column;gap:24px;width:100%;font-size:28px;margin-top:48px;order:5}
@@ -168,11 +170,11 @@ footer .cr a{color:var(--blue);text-decoration:none}
 </head>
 <body>
 <nav class="top" id="nav" aria-label="Main navigation">
+ <a class="ab" href="/#home" aria-label="Akshay Bhatnagar, home"><img src="/f/images/r9KJqzPxJCJqO8UB7ZjOu29t0.png" alt="AB" width="74" height="74"></a>
  <div class="links"><a href="/work">Work</a><a href="/visuals">Play</a><a href="/about">About</a><a href="/f/assets/3zUuozTahW7QdlcsWxtuOW30gc.pdf">Resume</a></div>
- <button class="tg" id="tg" aria-label="Toggle light and dark mode"><i>☀</i></button>
- <button class="burger" id="bg" aria-label="Menu"><span></span><span></span></button>
+ <button class="tg" id="tg" aria-label="Toggle light and dark mode"><i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor" stroke="none"/><path d="M12 1.5v2.2M12 20.3v2.2M1.5 12h2.2M20.3 12h2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg></i></button>
+ <button class="burger" id="bg" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
-<div class="prog" id="prog"></div>
 
 <header class="hero" role="img" aria-label="Lucid Air driving through the desert"><div class="hbg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 381 22" width="381" height="22" class="logo"><path fill="#fff" fill-rule="evenodd" d="M 370.692 10.947 C 370.692 6.294 368.554 4.31 363.54 4.31 L 318.042 4.31 L 318.042 17.758 L 363.54 17.758 C 368.488 17.758 370.692 15.561 370.692 10.947 Z M 381 10.947 C 381 17.724 374.851 21.519 369.067 21.519 L 308.292 21.519 L 308.292 0.549 L 369.067 0.549 C 374.851 0.549 381 4.193 381 10.947 Z M 197.885 4.31 L 253.132 4.31 L 253.132 0.549 L 192.36 0.549 C 186.574 0.549 180.427 4.193 180.427 10.947 C 180.427 17.726 186.574 21.522 192.36 21.522 L 253.132 21.522 L 253.132 17.758 L 197.887 17.758 C 192.939 17.758 190.733 15.561 190.733 10.947 C 190.733 6.294 192.871 4.31 197.885 4.31 Z M 16.301 17.708 C 11.769 17.708 9.75 15.823 9.75 11.597 L 9.75 0.491 L 0 0.491 L 0 11.597 C 0 18.01 5.821 21.475 11.3 21.475 L 70.387 21.475 L 70.387 17.706 L 16.298 17.706 Z M 150.76 0.549 L 150.76 17.768 L 104.69 17.768 C 100.161 17.768 98.142 15.883 98.142 11.654 L 98.142 0.549 L 88.392 0.549 L 88.392 11.654 C 88.392 18.069 94.213 21.532 99.692 21.532 L 160.512 21.532 L 160.512 0.546 L 150.762 0.546 Z M 275.976 22 L 285.443 22 L 285.443 0 L 275.976 0 L 275.976 21.997 Z"></path></svg></div></header>
 
@@ -232,8 +234,8 @@ footer .cr a{color:var(--blue);text-decoration:none}
 <footer><p class="cr">Designed by <a href="/about">Akshay Bhatnagar</a> &nbsp;·&nbsp; Built in <a href="https://www.framer.com" target="_blank" rel="noopener">Framer</a> &nbsp;·&nbsp; ©MyPortfolio</p><a class="in" href="https://www.linkedin.com/in/akshay-bhatnagar03/" target="_blank" rel="noopener">Linkedin</a></footer>
 <a class="top-btn" id="up" href="#" aria-label="Back to top">↑</a>
 <script>
-(function(){var h=document.documentElement,nav=document.getElementById("nav"),p=document.getElementById("prog"),up=document.getElementById("up");
-function s(){var y=scrollY,m=h.scrollHeight-innerHeight;p.style.width=(m>0?y/m*100:0)+"%";nav.classList.toggle("solid",y>8||nav.classList.contains("open"));up.classList.toggle("on",y>600)}
+(function(){var h=document.documentElement,nav=document.getElementById("nav"),up=document.getElementById("up");
+function s(){var y=scrollY,m=h.scrollHeight-innerHeight;nav.classList.toggle("solid",y>8||nav.classList.contains("open"));up.classList.toggle("on",y>600)}
 addEventListener("scroll",s,{passive:true});s();
 document.getElementById("tg").onclick=function(){var d=h.classList.toggle("dark");try{localStorage.setItem("ab-theme",d?"dark":"light")}catch(e){}};
 document.getElementById("bg").onclick=function(){nav.classList.toggle("open");s()};
