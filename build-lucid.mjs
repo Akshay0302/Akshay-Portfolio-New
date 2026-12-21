@@ -161,6 +161,13 @@ footer .cr a{color:var(--blue);text-decoration:none}
  .others{padding:64px 0 56px;margin-top:80px}.others .lab{padding:0 16px}.strip{padding:28px 16px 8px;gap:20px}.strip a{flex-basis:280px}.strip span{font-size:16px}
  footer .cr{font-size:14px}
 }
+/* edit mode (?edit) */
+.edbar{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;display:flex;gap:10px;align-items:center;background:#111;color:#fff;padding:10px 14px;border-radius:14px;font:500 14px "DM Sans",sans-serif;box-shadow:0 8px 30px #0006}
+.edbar button{background:#1c8aff;color:#fff;border:0;border-radius:9px;padding:8px 12px;font:600 14px "DM Sans",sans-serif;cursor:pointer}
+.edbar button.g{background:#3a3a3c}
+.editing .ed:hover{outline:2px dashed #1c8aff;outline-offset:4px;cursor:text}
+.editing .ed:focus{outline:2px solid #1c8aff;outline-offset:4px}
+.editing .ed.changed{background:#1c8aff1a}
 @media (prefers-reduced-motion:reduce){body{animation:none;opacity:1}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -208,11 +215,7 @@ ${sec("05", "Collaboration", "Working across teams", "Engineering, Product, Loca
 <div class="body"><p>Most of my work happens next to other teams. With Engineering I clarify design intent during implementation and certification. With the product manager I refine Navigation. With the localization team I check regional behavior against the approved designs.</p>
 <p>Stakeholders stay current because I review the work with them at every step.</p></div>`)}
 
-${sec("06", "Growth", "What I’m building next", "Prototyping and AI in the design workflow", `
-<div class="body"><p>I have built foundational prototyping skills and use basic techniques early, so I can test ideas sooner and explain them more clearly. I am also learning what AI can and cannot do through hands-on experiments, and I apply it where it makes my workflow faster.</p>
-<p>Next, I will keep refining the products with Engineering and the product manager, maintain the Figma for Midsize SOP, and finalize the mobile and foldable designs for Midsize readiness.</p></div>`)}
-
-${sec("07", "Photos", "Lucid in pictures", "", `<div class="photos">${photos.map(([s, c]) => `<figure><img src="${s}" alt="${c || "Lucid"}" loading="lazy">${c ? `<figcaption>${c}</figcaption>` : ""}</figure>`).join("")}</div>`)}
+${sec("06", "Photos", "Lucid in pictures", "", `<div class="photos">${photos.map(([s, c]) => `<figure><img src="${s}" alt="${c || "Lucid"}" loading="lazy">${c ? `<figcaption>${c}</figcaption>` : ""}</figure>`).join("")}</div>`)}
 </main>
 
 <section class="others"><p class="lab">Other projects</p><div class="strip">${others.map(([n, h, i]) => `<a href="${h}"><img src="${i}" alt="${n}" loading="lazy"><span>${n}</span></a>`).join("")}</div></section>
@@ -226,6 +229,23 @@ document.getElementById("tg").onclick=function(){var d=h.classList.toggle("dark"
 document.getElementById("bg").onclick=function(){nav.classList.toggle("open");s()};
 nav.querySelectorAll(".links a").forEach(function(a){a.onclick=function(){nav.classList.remove("open")}});
 up.onclick=function(e){e.preventDefault();scrollTo({top:0})};
+})();
+(function(){if(!/[?&]edit\\b/.test(location.search))return;
+var SEL="h1,.tag,.hgrid p,.hgrid dd,.nda,h2,.sub,.body p,.zt .t2,.zt p.b,.row b,.row p,figcaption";
+var els=[].slice.call(document.querySelectorAll(SEL)),orig=els.map(function(e){return e.innerText.trim()}),KEY="lucid-edits-v1";
+var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+document.body.classList.add("editing");
+els.forEach(function(e,i){e.classList.add("ed");e.setAttribute("contenteditable","plaintext-only");if(saved[i]!=null){e.innerText=saved[i]}
+ e.addEventListener("input",function(){saved[i]=e.innerText.trim();e.classList.toggle("changed",saved[i]!==orig[i]);try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(x){}upd()});
+ e.addEventListener("keydown",function(ev){if(ev.key==="Enter"&&!ev.shiftKey&&e.tagName!=="P"){ev.preventDefault()}});
+ e.classList.toggle("changed",saved[i]!=null&&saved[i]!==orig[i])});
+document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("a");if(a&&!a.closest(".edbar")&&a.closest("main"))ev.preventDefault()},true);
+var bar=document.createElement("div");bar.className="edbar";bar.innerHTML='<span id="edn"></span><button id="edc">Copy changes</button><button class="g" id="edr">Reset</button>';document.body.appendChild(bar);
+function changes(){var o=[];els.forEach(function(e,i){var t=e.innerText.trim();if(t!==orig[i])o.push("BEFORE: "+orig[i]+"\\nAFTER: "+t)});return o}
+function upd(){document.getElementById("edn").textContent="Editing: "+changes().length+" changed"}
+upd();
+document.getElementById("edc").onclick=function(){var c=changes();var txt=c.length?c.join("\\n\\n"):"No changes";(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){document.getElementById("edn").textContent="Copied "+c.length+" change(s). Paste them to Claude."},function(){prompt("Copy this:",txt)})};
+document.getElementById("edr").onclick=function(){if(confirm("Discard all edits?")){localStorage.removeItem(KEY);location.reload()}};
 })();
 </script>
 </body></html>`;
