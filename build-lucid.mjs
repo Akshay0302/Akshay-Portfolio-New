@@ -74,19 +74,16 @@ nav.top.solid{background:var(--bg);color:var(--fg)}
 nav.top a{text-decoration:none}
 nav.top .links{display:flex;gap:24px}
 nav.top .links a{display:block;height:22px;overflow:hidden;color:inherit;text-decoration:none}
-nav.top .links .r{display:block;transition:transform .4s cubic-bezier(.44,0,.56,1)}
+nav.top .links .r{position:relative;top:1px;display:block;transition:transform .4s cubic-bezier(.44,0,.56,1)}
 nav.top .links .r i{display:block;height:22px;line-height:22px;font-style:normal}
 nav.top .links .r i+i{opacity:.6;color:#3a3a3c}
 html.dark nav.top .links .r i+i{color:#e5e5ea}
 nav.top:not(.solid) .links .r i+i{color:inherit}
 @media(hover:hover){nav.top .links a:hover .r{transform:translateY(-22px)}}
-.tg{width:46px;height:28px;border-radius:14px;background:var(--pill);border:0;padding:3px;cursor:pointer;display:flex;align-items:center}
-.tg i{width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;display:grid;place-items:center;transition:transform .25s;color:#ff9f0a;font-style:normal;font-size:13px;line-height:1}
-html.dark .tg i{transform:translateX(18px);color:#5e5ce6}
-.burger{display:none;background:none;border:0;color:inherit;width:24px;height:24px;padding:0;margin:0 4px 0 -4px;cursor:pointer;position:relative}
-.burger span{position:absolute;left:0;right:0;height:2px;background:currentColor;border-radius:1px;transition:transform .25s,opacity .2s}
-.burger span:nth-child(1){top:5px}.burger span:nth-child(2){top:11px}.burger span:nth-child(3){top:17px}
-nav.open .burger span:nth-child(1){top:11px;transform:rotate(45deg)}nav.open .burger span:nth-child(2){opacity:0}nav.open .burger span:nth-child(3){top:11px;transform:rotate(-45deg)}
+.burger{display:none;background:none;border:0;color:inherit;width:32px;height:32px;padding:0;margin:0 0 0 -8px;cursor:pointer;position:relative;flex:none}
+.burger span{position:absolute;left:4px;width:24px;height:2px;background:currentColor;border-radius:10px;transition:transform .25s,top .25s,opacity .2s,left .25s,width .25s}
+.burger span:nth-child(1){top:7px}.burger span:nth-child(2){top:15px}.burger span:nth-child(3){top:23px}
+nav.open .burger span:nth-child(1){top:15px;left:3px;width:26px;transform:rotate(45deg)}nav.open .burger span:nth-child(2){opacity:0}nav.open .burger span:nth-child(3){top:15px;left:3px;width:26px;transform:rotate(-45deg)}
 /* hero */
 .hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden}
 .hero .hbg{position:absolute;inset:0;background:#111 center/cover url(/f/lucid/hero.jpg);transform-origin:50% 0;will-change:transform}
@@ -101,7 +98,7 @@ h1{font-family:Inter,sans-serif;font-weight:600;font-size:52px;line-height:1.1;l
 .lbl,.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;line-height:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .meta dd{margin-top:3px}
 .nda{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);color:var(--mute)}
-.video{margin-top:32px;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000}
+.video{margin-top:32px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000}
 .video iframe{width:100%;height:100%;border:0}
 /* sections */
 .sec{padding:72px 0 0}
@@ -113,7 +110,7 @@ h2{font-family:Inter,sans-serif;font-weight:600;font-size:43px;line-height:1.05;
 /* zig-zag */
 .zz{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:56px}
 .zz:nth-of-type(even) .zt{order:2}
-.zz img{width:100%;border-radius:16px;aspect-ratio:3/2;object-fit:cover}
+.zz img{width:100%;border-radius:8px;aspect-ratio:3/2;object-fit:cover}
 .zz .t2{font-family:Inter,sans-serif;font-weight:600;font-size:43px;line-height:1.05;letter-spacing:-.04em;margin-top:10px}
 .zz p.b{margin-top:16px}
 .zz a.l{display:inline-block;margin-top:20px;color:var(--blue);font-weight:600;text-decoration:none}
@@ -124,7 +121,7 @@ h2{font-family:Inter,sans-serif;font-weight:600;font-size:43px;line-height:1.05;
 .row b{font-weight:600}
 /* photos */
 .photos{display:grid;gap:24px;margin-top:40px}
-.photos figure img{width:100%;border-radius:16px}
+.photos figure img{width:100%;border-radius:8px}
 .photos figcaption{margin-top:10px;font-size:16px;color:var(--mute)}
 /* other projects */
 .others{margin-top:120px;background:var(--band);padding:96px 0 80px}
@@ -146,7 +143,7 @@ footer .cr a{color:var(--blue);text-decoration:none}
 @media(hover:hover){.top-btn:hover{background:#1c8aff;color:#fff}.top-btn:hover svg{stroke:#fff}}
 /* tablet */
 @media (max-width:1100px){
- .wrap{padding:0 64px}nav.top{padding:0 64px}.others .lab{padding:0 64px}.strip{padding-left:64px;scroll-padding-left:64px}nav.top .ab{left:64px}footer{padding:143px 64px 128px}.top-btn{right:64px}
+ .wrap{padding:0 64px}.others .lab{padding:0 64px}.strip{padding-left:64px;scroll-padding-left:64px}footer{padding:143px 64px 128px}.top-btn{right:64px}
  .hgrid{grid-template-columns:1fr}.wrap.pin{grid-template-columns:1fr 300px;gap:40px}.zz{gap:32px}.row{grid-template-columns:240px 1fr;gap:32px}
  .strip a{flex-basis:380px}
 }
@@ -165,14 +162,14 @@ footer .cr a{color:var(--blue);text-decoration:none}
  .hgrid{margin-top:24px}.meta{gap:32px 16px}
  .sec{padding-top:48px}.sec .wrap>.eyebrow{padding-top:36px}
  .zz{grid-template-columns:1fr;gap:20px;margin-top:40px}.zz:nth-of-type(even) .zt{order:0}
- .wrap.pin{display:block}.pin .pside{display:none}.pcol .sec:first-child .inner::after{content:"";display:block;margin-top:32px;aspect-ratio:16/9;border-radius:16px;background:center/cover url(/f/lucid/team.webp)}
+ .wrap.pin{display:block}.pin .pside{display:none}.pcol .sec:first-child .inner::after{content:"";display:block;margin-top:32px;aspect-ratio:16/9;border-radius:8px;background:center/cover url(/f/lucid/team.webp)}
  .others{padding:64px 0 56px;margin-top:80px}.others .lab{padding:0 16px}.strip{padding:28px 16px 8px;gap:20px;scroll-padding-left:16px}.strip a{flex-basis:280px}.strip span{font-size:16px}
 
 }
 /* pinned side image */
 .pin{display:grid;grid-template-columns:1fr 440px;gap:64px;align-items:start}
 .pside{position:sticky;top:104px;padding-top:72px}
-.pside img{width:100%;border-radius:16px}
+.pside img{width:100%;border-radius:8px}
 .pin .sec .inner>.eyebrow,.sec .inner>.eyebrow{border-top:1px solid var(--line);padding-top:53px}
 .pin .body{max-width:none}
 /* edit mode (?edit) */
@@ -190,7 +187,7 @@ footer .cr a{color:var(--blue);text-decoration:none}
 <nav class="top" id="nav" aria-label="Main navigation">
  <a class="ab" href="/#home" aria-label="Akshay Bhatnagar, home"><img src="/f/images/r9KJqzPxJCJqO8UB7ZjOu29t0.png" alt="AB" width="74" height="74"></a>
  <div class="links"><a href="/work"><span class="r"><i>Work</i><i>Work</i></span></a><a href="/visuals"><span class="r"><i>Play</i><i>Play</i></span></a><a href="/about"><span class="r"><i>About</i><i>About</i></span></a><a href="/f/assets/3zUuozTahW7QdlcsWxtuOW30gc.pdf"><span class="r"><i>Resume</i><i>Resume</i></span></a></div>
- <button class="tg" id="tg" aria-label="Toggle light and dark mode"><i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor" stroke="none"/><path d="M12 1.5v2.2M12 20.3v2.2M1.5 12h2.2M20.3 12h2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg></i></button>
+ <button class="tg" id="tg" type="button" role="switch" aria-checked="false" aria-label="Dark mode" style="position: relative; display: block; width: 46px; height: 28px; padding: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; border-radius: 14px; cursor: pointer; background: rgb(233, 233, 234); transition: background-color 0.25s; -webkit-tap-highlight-color: transparent; flex-shrink: 0;"><span style="position: absolute; top: 2px; inset-inline-start: 2px; width: 24px; height: 24px; border-radius: 12px; background: rgb(255, 255, 255); box-shadow: rgba(0, 0, 0, 0.15) 0px 3px 8px, rgba(0, 0, 0, 0.16) 0px 1px 1px, rgba(0, 0, 0, 0.1) 0px 3px 1px; transition: inset-inline-start 0.25s cubic-bezier(0.3, 0.7, 0.4, 1); display: flex; align-items: center; justify-content: center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FF9F0A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="#FF9F0A" stroke="none"></circle><path d="M12 1.5v2.2M12 20.3v2.2M1.5 12h2.2M20.3 12h2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"></path></svg></span></button>
  <button class="burger" id="bg" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
 
@@ -246,7 +243,10 @@ ${sec("07", "Walkthrough", "Software 3.6 walkthrough", "", `<div class="video"><
 (function(){var h=document.documentElement,nav=document.getElementById("nav"),p=document.getElementById("prog"),up=document.getElementById("up");
 function s(){var y=scrollY,m=h.scrollHeight-innerHeight;p.style.width=(m>0?y/m*100:0)+"%";nav.classList.toggle("solid",y>8||nav.classList.contains("open"));up.classList.toggle("on",y>600)}
 addEventListener("scroll",s,{passive:true});s();
-document.getElementById("tg").onclick=function(){var d=h.classList.toggle("dark");try{localStorage.setItem("ab-theme",d?"dark":"light")}catch(e){}};
+var tgb=document.getElementById("tg"),SUN='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FF9F0A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="#FF9F0A" stroke="none"></circle><path d="M12 1.5v2.2M12 20.3v2.2M1.5 12h2.2M20.3 12h2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"></path></svg>',MOON='<svg width="14" height="14" viewBox="0 0 24 24" fill="#0A84FF" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+function rt(d){tgb.setAttribute("aria-checked",d);tgb.style.background=d?"rgb(10, 132, 255)":"rgb(233, 233, 234)";var sp=tgb.firstElementChild;sp.style.insetInlineStart=d?"20px":"2px";sp.innerHTML=d?MOON:SUN}
+rt(h.classList.contains("dark"));
+tgb.onclick=function(){var d=h.classList.toggle("dark");rt(d);try{localStorage.setItem("ab-theme",d?"dark":"light")}catch(e){}};
 document.getElementById("bg").onclick=function(){nav.classList.toggle("open");s()};
 nav.querySelectorAll(".links a").forEach(function(a){a.onclick=function(){nav.classList.remove("open")}});
 up.onclick=function(e){e.preventDefault();scrollTo({top:0})};

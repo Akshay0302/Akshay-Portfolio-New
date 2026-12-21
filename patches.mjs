@@ -163,3 +163,21 @@ await import("./build-lucid.mjs");
   }
   if (n) console.log("phone drawer style added to", n, "pages");
 }
+
+// 12. Project pages: image and video corners are 8px (hero, Other projects tiles and icons keep their own look).
+{
+  const MARK = "<!--ab-rad-->";
+  const vals = [12, 16, 20, 24, 25, 38, 40];
+  const attr = vals.flatMap(v => [`[style*="border-radius:${v}px"]`, `[style*="border-radius: ${v}px"]`]).join(",");
+  const NOT = `:not(.sh-flat *):not([data-framer-name="Other projects"] *)`;
+  const CSS = MARK + `<style>img:is(${attr})${NOT},video:is(${attr})${NOT},div:is(${attr}):has(> img,> video,> div > img,> div > video)${NOT},[data-framer-name="Photo"]${NOT},[data-framer-name="Image"]${NOT},[data-framer-name="Images wrapper"]${NOT}{border-radius:8px!important}</style>`;
+  const fs10 = await import("fs");
+  let n = 0;
+  for (const f of fs10.readdirSync("public")) {
+    if (!f.endsWith(".html") || ["index.html", "lucid-motors.html", "work.html", "about.html", "contact.html", "visuals.html"].includes(f)) continue;
+    const p = "public/" + f, s = fs10.readFileSync(p, "utf8");
+    if (s.includes(MARK) || s.includes("data-ab-static") || !s.includes("</head>")) continue;
+    fs10.writeFileSync(p, s.replace("</head>", CSS + "</head>")); n++;
+  }
+  if (n) console.log("8px image corners added to", n, "pages");
+}
