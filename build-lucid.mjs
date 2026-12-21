@@ -73,6 +73,13 @@ nav.top{position:fixed;inset:0 0 auto 0;height:70px;z-index:20;display:flex;alig
 nav.top.solid{background:var(--bg);color:var(--fg)}
 nav.top a{text-decoration:none}
 nav.top .links{display:flex;gap:24px}
+nav.top .links a{display:block;height:22px;overflow:hidden;color:inherit;text-decoration:none}
+nav.top .links .r{display:block;transition:transform .4s cubic-bezier(.44,0,.56,1)}
+nav.top .links .r i{display:block;height:22px;line-height:22px;font-style:normal}
+nav.top .links .r i+i{opacity:.6;color:#3a3a3c}
+html.dark nav.top .links .r i+i{color:#e5e5ea}
+nav.top:not(.solid) .links .r i+i{color:inherit}
+@media(hover:hover){nav.top .links a:hover .r{transform:translateY(-22px)}}
 .tg{width:46px;height:28px;border-radius:14px;background:var(--pill);border:0;padding:3px;cursor:pointer;display:flex;align-items:center}
 .tg i{width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;display:grid;place-items:center;transition:transform .25s;color:#ff9f0a;font-style:normal;font-size:13px;line-height:1}
 html.dark .tg i{transform:translateX(18px);color:#5e5ce6}
@@ -121,30 +128,34 @@ h2{font-family:Inter,sans-serif;font-weight:600;font-size:43px;line-height:1.05;
 .photos figcaption{margin-top:10px;font-size:16px;color:var(--mute)}
 /* other projects */
 .others{margin-top:120px;background:var(--band);padding:96px 0 80px}
-.others .lab{padding:0 48px;font-size:14px;letter-spacing:.02em;text-transform:uppercase;color:var(--mute)}
-.strip{display:flex;gap:30px;overflow-x:auto;scroll-snap-type:x mandatory;padding:36px 48px 8px;scrollbar-width:none}
-.strip::-webkit-scrollbar{display:none}
+.others .lab{padding:0 96px;font:600 14px Inter,sans-serif;letter-spacing:-.04em;text-transform:uppercase;color:var(--mute)}
+.strip{display:flex;gap:30px;overflow-x:auto;scroll-snap-type:x mandatory;padding:36px 48px 8px 96px;scrollbar-width:none}
+.strip{scroll-padding-left:96px}.strip::-webkit-scrollbar{display:none}
 .strip a{flex:0 0 440px;scroll-snap-align:start;text-decoration:none}
 .strip img{width:100%;aspect-ratio:3/2;object-fit:cover}
-.strip span{display:block;margin-top:8px;font-family:"IBM Plex Mono",monospace;font-size:18px}
-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:80px 96px;color:var(--mute);font-size:18px}
-footer a.in{background:var(--blue);color:#fff;text-decoration:none;font-weight:600;font-size:22px;padding:11px 30px;border-radius:30px}
+.strip span{display:block;margin-top:8px;font-family:Inter,sans-serif;font-weight:600;letter-spacing:-.04em;font-size:18px}
+footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:143px 96px 128px;color:var(--mute);font:500 16px/28px 'DM Sans',system-ui,sans-serif;letter-spacing:-.25px}
+footer .cr{margin:0}
+footer a.in{display:inline-flex;align-items:center;gap:19px;height:44px;box-sizing:border-box;padding:0 22px 0 33px;border-radius:999px;background:var(--blue);color:#fff;text-decoration:none;font:600 20px/20px 'DM Sans',system-ui,sans-serif;letter-spacing:-.25px;white-space:nowrap}
+footer a.in svg{width:16px;height:16px;fill:#fff;flex:none}
 footer .cr a{color:var(--blue);text-decoration:none}
 .top-btn{position:fixed;right:96px;bottom:32px;width:48px;height:48px;border-radius:50%;background:var(--pill);display:grid;place-items:center;text-decoration:none;opacity:0;pointer-events:none;transition:opacity .25s;z-index:15}
 .top-btn.on{opacity:1;pointer-events:auto}
+.top-btn{transition:opacity .25s,background-color .2s}.top-btn svg{transition:stroke .2s}
+@media(hover:hover){.top-btn:hover{background:#1c8aff;color:#fff}.top-btn:hover svg{stroke:#fff}}
 /* tablet */
 @media (max-width:1100px){
- .wrap{padding:0 64px}nav.top{padding:0 64px}nav.top .ab{left:64px}footer{padding:64px}.top-btn{right:64px}
+ .wrap{padding:0 64px}nav.top{padding:0 64px}.others .lab{padding:0 64px}.strip{padding-left:64px;scroll-padding-left:64px}nav.top .ab{left:64px}footer{padding:143px 64px 128px}.top-btn{right:64px}
  .hgrid{grid-template-columns:1fr}.wrap.pin{grid-template-columns:1fr 300px;gap:40px}.zz{gap:32px}.row{grid-template-columns:240px 1fr;gap:32px}
  .strip a{flex-basis:380px}
 }
 /* phone */
 @media (max-width:767px){
  body{font-size:17px}
- .wrap{padding:0 16px}nav.top{padding:0 16px;height:56px}nav.top .ab{left:16px;top:2px;width:52px;height:52px}footer{padding:48px 16px;flex-direction:column;align-items:flex-start}.top-btn{right:16px}
+ .wrap{padding:0 16px}nav.top{padding:0 16px;height:56px}nav.top .ab{left:16px;top:2px;width:52px;height:52px}footer{padding:48px 16px 112px;flex-direction:column-reverse;align-items:flex-start;gap:19px;letter-spacing:-.15px}footer a.in{font-size:16px;line-height:19.2px}.top-btn{right:16px}
  nav.top .links{display:none}.burger{display:block}
  nav.top.open{background:var(--bg);color:var(--fg);height:100vh;align-items:flex-start;padding-top:20px;flex-wrap:wrap;align-content:flex-start}
- nav.top.open .links{display:flex;flex-direction:column;gap:24px;width:100%;font-size:28px;margin-top:48px;order:5}
+ nav.top.open .links .r i+i{display:none}nav.top.open .links a{height:auto;overflow:visible}nav.top.open .links .r i{height:auto;line-height:1.3}nav.top.open .links .r{transform:none!important}nav.top.open .links{display:flex;flex-direction:column;gap:24px;width:100%;font-size:28px;margin-top:48px;order:5}
  .hero{height:56vh;min-height:360px}
  .head{padding-top:40px}
  h1{font-size:34px}h2,.zz .t2{font-size:34px}
@@ -152,8 +163,8 @@ footer .cr a{color:var(--blue);text-decoration:none}
  .sec{padding-top:48px}.sec .wrap>.eyebrow{padding-top:36px}
  .zz{grid-template-columns:1fr;gap:20px;margin-top:40px}.zz:nth-of-type(even) .zt{order:0}
  .wrap.pin{display:block}.pin .pside{display:none}.pcol .sec:first-child .inner::after{content:"";display:block;margin-top:32px;aspect-ratio:16/9;border-radius:16px;background:center/cover url(/f/lucid/team.webp)}
- .others{padding:64px 0 56px;margin-top:80px}.others .lab{padding:0 16px}.strip{padding:28px 16px 8px;gap:20px}.strip a{flex-basis:280px}.strip span{font-size:16px}
- footer .cr{font-size:14px}
+ .others{padding:64px 0 56px;margin-top:80px}.others .lab{padding:0 16px}.strip{padding:28px 16px 8px;gap:20px;scroll-padding-left:16px}.strip a{flex-basis:280px}.strip span{font-size:16px}
+
 }
 /* pinned side image */
 .pin{display:grid;grid-template-columns:1fr 440px;gap:64px;align-items:start}
@@ -174,7 +185,7 @@ footer .cr a{color:var(--blue);text-decoration:none}
 <body>
 <nav class="top" id="nav" aria-label="Main navigation">
  <a class="ab" href="/#home" aria-label="Akshay Bhatnagar, home"><img src="/f/images/r9KJqzPxJCJqO8UB7ZjOu29t0.png" alt="AB" width="74" height="74"></a>
- <div class="links"><a href="/work">Work</a><a href="/visuals">Play</a><a href="/about">About</a><a href="/f/assets/3zUuozTahW7QdlcsWxtuOW30gc.pdf">Resume</a></div>
+ <div class="links"><a href="/work"><span class="r"><i>Work</i><i>Work</i></span></a><a href="/visuals"><span class="r"><i>Play</i><i>Play</i></span></a><a href="/about"><span class="r"><i>About</i><i>About</i></span></a><a href="/f/assets/3zUuozTahW7QdlcsWxtuOW30gc.pdf"><span class="r"><i>Resume</i><i>Resume</i></span></a></div>
  <button class="tg" id="tg" aria-label="Toggle light and dark mode"><i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor" stroke="none"/><path d="M12 1.5v2.2M12 20.3v2.2M1.5 12h2.2M20.3 12h2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg></i></button>
  <button class="burger" id="bg" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
@@ -225,7 +236,7 @@ ${sec("07", "Walkthrough", "Software 3.6 walkthrough", "", `<div class="video"><
 </main>
 
 <section class="others"><p class="lab">Other projects</p><div class="strip">${others.map(([n, h, i]) => `<a href="${h}"><img src="${i}" alt="${n}" loading="lazy"><span>${n}</span></a>`).join("")}</div></section>
-<footer><p class="cr">Designed by <a href="/about">Akshay Bhatnagar</a> &nbsp;·&nbsp; Built in <a href="https://www.framer.com" target="_blank" rel="noopener">Framer</a> &nbsp;·&nbsp; ©MyPortfolio</p><a class="in" href="https://www.linkedin.com/in/akshay-bhatnagar03/" target="_blank" rel="noopener">Linkedin</a></footer>
+<footer><p class="cr">Designed by <a href="/about">Akshay Bhatnagar</a> &nbsp;·&nbsp; ©MyPortfolio</p><a class="in" href="https://www.linkedin.com/in/akshay-bhatnagar03/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>Linkedin</a></footer>
 <a class="top-btn" id="up" href="#" aria-label="Back to top">↑</a>
 <script>
 (function(){var h=document.documentElement,nav=document.getElementById("nav"),up=document.getElementById("up");

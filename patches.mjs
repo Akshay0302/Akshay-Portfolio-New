@@ -78,3 +78,52 @@ await import("./build-lucid.mjs");
     if (f.startsWith("CaseHeader")) edit(S + f, [["[`Year`,x],", ""]]);
   }
 }
+
+// 7. "Other projects" strip: left padding aligned to the page content edge, header font (Inter 600, -0.04em) for label and tile names. Sizes untouched.
+{
+  const MARK = "<!--ab-op2-->";
+  const CSS = MARK + `<style>[data-framer-name="Other projects"] [data-framer-name="Label"] p,[data-framer-name="Other projects"] [data-framer-name="Label"] p *,[data-framer-name="Other projects"] div[style*="18px/1.3"]{font-family:'Inter',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif!important;font-weight:600!important;letter-spacing:-0.04em!important}@media(min-width:768px){[data-framer-name="Other projects"]{padding-left:96px!important}}@media(min-width:1870px){[data-framer-name="Other projects"]{padding-left:160px!important}}</style>`;
+  const fs5 = await import("fs");
+  let n = 0;
+  for (const f of fs5.readdirSync("public")) {
+    if (!f.endsWith(".html")) continue;
+    const p = "public/" + f, s = fs5.readFileSync(p, "utf8");
+    if (s.includes(MARK) || s.includes("data-ab-static") || !s.includes("</head>")) continue;
+    fs5.writeFileSync(p, s.replace("</head>", CSS + "</head>")); n++;
+  }
+  if (n) console.log("other-projects style added to", n, "pages");
+}
+
+// 8. Floating "go to top" button: blue background and white icon on hover.
+{
+  const MARK = "<!--ab-up-->";
+  const SEL = `div:has(> div[class$="-container"] > div[style*="contents"] > svg[width="24"][stroke-width="2"])`;
+  const CSS = MARK + `<style>${SEL}{transition:background-color .2s ease!important}@media(hover:hover){${SEL}:hover{background-color:#1c8aff!important}${SEL}:hover svg{stroke:#fff!important}}${SEL} svg{transition:stroke .2s ease}</style>`;
+  const fs6 = await import("fs");
+  let n = 0;
+  for (const f of fs6.readdirSync("public")) {
+    if (!f.endsWith(".html")) continue;
+    const p = "public/" + f, s = fs6.readFileSync(p, "utf8");
+    if (s.includes(MARK) || s.includes("data-ab-static") || !s.includes("</head>")) continue;
+    fs6.writeFileSync(p, s.replace("</head>", CSS + "</head>")); n++;
+  }
+  if (n) console.log("go-to-top hover added to", n, "pages");
+}
+
+// 9. Footer: remove the "Built in Framer" segment (keeps "Designed by ... · ©MyPortfolio").
+{
+  const fs7 = await import("fs"), dir = fs7.readdirSync("public/f/sites").map(d => "public/f/sites/" + d + "/");
+  let n = 0;
+  for (const d of dir) for (const f of fs7.readdirSync(d).filter(f => f.endsWith(".mjs"))) {
+    const s = fs7.readFileSync(d + f, "utf8");
+    if (!s.includes("Built in ")) continue;
+    const t = s.replace(/`   ·   Built in `,\/\*#__PURE__\*\/ [A-Za-z_$]+\(\w+,\{href:`https:\/\/www\.framer\.com[^`]*`,[\s\S]*?children:`Framer`\}\)\}\),`   ·   ©MyPortfolio`/, "`   ·   ©MyPortfolio`");
+    if (t !== s) { fs7.writeFileSync(d + f, t); n++; }
+  }
+  for (const f of fs7.readdirSync("public").filter(f => f.endsWith(".html"))) {
+    const s = fs7.readFileSync("public/" + f, "utf8");
+    const t = s.replace(/   ·   Built in (?:<!--\$-->)?<a [^>]*>Framer<\/a>(?:<!--\/\$-->)?/g, "");
+    if (t !== s) { fs7.writeFileSync("public/" + f, t); n++; }
+  }
+  if (n) console.log("removed 'Built in Framer' from", n, "files");
+}
