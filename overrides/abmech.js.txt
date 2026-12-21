@@ -1,0 +1,9 @@
+function abMech({k,sx,sy,playing,cur,dur}){let ref=r(null),ang=r([0,0,0]),live=r({});live.current={playing,cur,dur};
+l(()=>{let rm=typeof window<`u`&&window.matchMedia&&window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;if(!playing||rm)return;let raf=0,last=0;
+let tick=t=>{raf=requestAnimationFrame(tick);let el=ref.current;if(!el)return;let dt=last?Math.min(.1,(t-last)/1e3):0;last=t;let L=live.current,p=L.dur>0?Math.min(1,Math.max(0,(L.cur%L.dur)/L.dur)):0;
+/* CD: slow, clockwise. Cassette: both reels turn counter-clockwise; speed = tape speed / tape-pack radius, so the full reel (left at the start) turns slowly and the empty one fast, then they swap as the tape moves across. */
+let rs=Math.sqrt(4.84*(1-p)+p),rt=Math.sqrt(4.84*p+(1-p)),a=ang.current;a[0]+=40*dt;a[1]-=176/rs*dt;a[2]-=176/rt*dt;
+for(let i=0;i<3;i++)el.children[i].style.transform=`rotate(`+a[i]+`deg)`};
+raf=requestAnimationFrame(tick);return()=>cancelAnimationFrame(raf)},[playing]);
+let sp=(name,g)=>({position:`absolute`,left:sx+g[0]*k,top:sy+g[1]*k,width:g[2]*k,height:g[2]*k,backgroundImage:`url(`+T+`abwall-`+name+`.webp)`,backgroundRepeat:`no-repeat`,backgroundSize:`100% 100%`,willChange:`transform`});
+return/*#__PURE__*/ c(`div`,{ref,"aria-hidden":!0,style:{position:`absolute`,inset:0,pointerEvents:`none`,zIndex:0},children:[[`cd`,[853,72,245]],[`reelL`,[902,564,47]],[`reelR`,[993,564,47]]].map((g,i)=>/*#__PURE__*/ s(`div`,{style:sp(g[0],g[1])},`s`+i))})}

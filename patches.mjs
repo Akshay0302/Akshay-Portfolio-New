@@ -309,3 +309,46 @@ await import("./build-lucid.mjs");
   }
   if (n) console.log("iOS volume row hidden on", n, "pages");
 }
+
+// 17. Play page: the CD and the two cassette reels turn while a song plays.
+//     The wall picture is partly see-through there, so each spinning sprite is cut from it and pre-blended onto the wall colour (opaque, feathered edge):
+//     its edge then cross-fades into the original picture with no seam. Spin logic: overrides/abmech.js.txt.
+{
+  const fs18 = await import("fs"), path18 = await import("path");
+  const sharp = (await import("sharp")).default;
+  const IMG = "public/f/images/";
+  // [name, x0, y0, size, radius]  (image pixels; centre = x0 + size/2, y0 + size/2)
+  const D = [["cd", 853, 72, 245, 120], ["reelL", 902, 564, 47, 21], ["reelR", 993, 564, 47, 21]];
+  const clamp = v => Math.max(0, Math.min(1, v));
+  if (!fs18.existsSync(IMG + "abwall-cd.webp")) {
+    const { data, info } = await sharp(IMG + "Fufxdgv02BNuSMowuKKFhjUnpCU.webp").ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    const W = info.width;
+    for (const [name, x0, y0, size, rs] of D) {
+      const sp = Buffer.alloc(size * size * 4), c = size / 2;
+      for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+        const si = ((y0 + y) * W + (x0 + x)) * 4, o = (y * size + x) * 4, d = Math.hypot(x + .5 - c, y + .5 - c);
+        const a = data[si + 3] / 255, t = (y0 + y) / 950;                     // wall gradient: rgb(246,246,244) -> rgb(236,236,233) top to bottom
+        const wall = [246 - 10 * t, 246 - 10 * t, 244 - 11 * t];
+        for (let ch = 0; ch < 3; ch++) sp[o + ch] = Math.round(data[si + ch] * a + wall[ch] * (1 - a));
+        sp[o + 3] = Math.round(255 * clamp((rs + 1 - d) / 3));
+      }
+      await sharp(sp, { raw: { width: size, height: size, channels: 4 } }).webp({ lossless: true }).toFile(IMG + "abwall-" + name + ".webp");
+    }
+    console.log("CD and reel sprites generated");
+  }
+  const dir = fs18.readdirSync("public/f/sites").map(d => path18.join("public/f/sites", d)).find(d => fs18.statSync(d).isDirectory());
+  const code = fs18.readFileSync("overrides/abmech.js.txt", "utf8").trim();
+  let n = 0;
+  for (const f of fs18.readdirSync(dir)) {
+    if (!f.endsWith(".mjs")) continue;
+    const p = path18.join(dir, f); let s = fs18.readFileSync(p, "utf8");
+    if (!s.includes("Wall-mounted turntable") || s.includes("function abMech")) continue;
+    const a = "maxWidth:`none`,display:`block`,pointerEvents:`none`}}),m>=0&&";
+    const b = "function S({wallW:e,audioUrl:t,first:a}){";
+    if (!s.includes(a) || !s.includes(b)) { console.log("abMech: anchors not found in", f); continue; }
+    s = s.replace(a, "maxWidth:`none`,display:`block`,pointerEvents:`none`}}),/*#__PURE__*/ s(abMech,{k:o.k,sx:o.sx,sy:o.sy,playing:A.playing,cur:A.cur,dur:A.dur}),m>=0&&");
+    s = s.replace(b, code + "\n" + b);
+    fs18.writeFileSync(p, s); n++;
+  }
+  if (n) console.log("CD and cassette reels animated in", n, "file");
+}
