@@ -221,7 +221,7 @@ ${sec("03", "Work", "Selected work", "Air, the Lucid app and Gravity", work.map(
 <div class="zz"><div class="zt"><p class="eyebrow">${w.tag}</p><h3 class="t2">${w.title}</h3>${w.p.map((t, i) => `<p class="b"${i === 0 ? ' style="font-weight:600"' : ""}>${t}</p>`).join("")}<a class="l" href="${w.link[1]}" target="_blank" rel="noopener">${w.link[0]} →</a></div><img src="${w.img}" alt="${w.title}" loading="lazy"></div>`).join(""))}
 
 <div class="wrap pin"><div class="pcol">
-${sec("04", "Contributions", "What I contributed", "Key Contributions", `
+${sec("04", "Contributions", "Key Contributions", "", `
 <div class="body"><p>Contributed to mobile and in-car UX across multiple vehicle platforms, taking ownership of key features from design through implementation. Collaborated with Product, Engineering, and Localization teams to refine user experiences, maintain design consistency, support development, and resolve UX challenges.</p></div>
 <p class="sub" style="margin-top:40px">AI Workflows</p>
 <div class="body"><p>At Lucid Motors, I use AI-powered workflows combining Figma, Claude, and MCP to turn design ideas into interactive prototypes faster. This helps me explore concepts, refine interactions, and collaborate more efficiently with engineering teams.</p></div>`, "", "inner")}
