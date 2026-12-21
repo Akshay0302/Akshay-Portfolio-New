@@ -2,6 +2,16 @@
 // Each patch does nothing once Framer's published site already contains the change.
 import fs from "fs"; import path from "path"
 const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)])
+// 0. Undo the version tag on module file names (step 20 puts it back at the end), so the steps below find the original names.
+{
+  const SV0 = "public/f/sites/KsjGLEP6poLIRVufn7sHy/";
+  const tagged = fs.readdirSync(SV0).filter(f => /\.ab\d+\.mjs$/.test(f));
+  for (const f of tagged) fs.renameSync(SV0 + f, SV0 + f.replace(/\.ab\d+\.mjs$/, ".mjs"));
+  if (tagged.length) for (const f of walk("public").filter(f => /\.(html|mjs)$/.test(f))) {
+    const t = fs.readFileSync(f, "utf8"), u = t.replace(/\.ab\d+\.mjs/g, ".mjs"); if (u !== t) fs.writeFileSync(f, u);
+  }
+}
+
 const texts = walk("public").filter(f => /\.(html|mjs)$/.test(f))
 const log = []
 
@@ -302,8 +312,8 @@ await import("./build-lucid.mjs");
   const fs17 = await import("fs");
   const SNIP = '<!--ab-ios-vol--><script>(function(){var u=navigator.userAgent;if(/iP(hone|ad|od)/.test(u)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))document.documentElement.classList.add("ab-ios")})()</script><style>html.ab-ios div:has(>input[aria-label="Volume"]){display:none!important}</style>';
   let n = 0;
-  for (const f of ["visuals", "about"]) {
-    const p = "public/" + f + ".html"; const h = fs17.readFileSync(p, "utf8");
+  for (const f of ["visuals", "play", "about"]) {
+    const p = "public/" + f + ".html"; if (!fs17.existsSync(p)) continue; const h = fs17.readFileSync(p, "utf8");
     if (h.includes("<!--ab-ios-vol-->")) continue;
     fs17.writeFileSync(p, h.replace("</head>", SNIP + "</head>")); n++;
   }
@@ -364,4 +374,34 @@ await import("./build-lucid.mjs");
   const dir = fs19.readdirSync("public/f/sites").map(d => path19.join("public/f/sites", d)).find(d => fs19.statSync(d).isDirectory());
   for (const f of fs19.readdirSync(dir)) if (f.endsWith(".mjs")) swap(path19.join(dir, f));
   if (n) console.log("resume link updated in", n, "files");
+}
+
+// 19. The Play page lives at /play (was /visuals). /visuals redirects to it (vercel.json), so old links keep working.
+{
+  const fs20 = await import("fs"), path20 = await import("path");
+  if (fs20.existsSync("public/visuals.html")) fs20.renameSync("public/visuals.html", "public/play.html");
+  let n = 0;
+  const swap = (p, pairs) => { let s = fs20.readFileSync(p, "utf8"), t = s; for (const [a, b] of pairs) t = t.split(a).join(b); if (t !== s) { fs20.writeFileSync(p, t); n++; } };
+  for (const f of fs20.readdirSync("public")) if (f.endsWith(".html"))
+    swap(path20.join("public", f), [['href="./visuals"', 'href="./play"'], ['href="/visuals"', 'href="/play"'], ["framer.website/visuals", "framer.website/play"]]);
+  const dir = fs20.readdirSync("public/f/sites").map(d => path20.join("public/f/sites", d)).find(d => fs20.statSync(d).isDirectory());
+  for (const f of fs20.readdirSync(dir)) if (f.startsWith("script_main")) swap(path20.join(dir, f), [["path:`/visuals`", "path:`/play`"]]);
+  if (n) console.log("Play page address changed to /play in", n, "files");
+}
+
+// 20. Cache busting. /f/ is cached for a year, and these module files are edited in place by the steps above,
+//     so a browser that already has an old copy would keep showing old text (the nav said "Visuals" after hydration).
+//     Every module gets a version tag in its file name. BUMP VER whenever any module's content changes.
+{
+  const VER = 1;
+  const SV = "public/f/sites/KsjGLEP6poLIRVufn7sHy/";
+  const names = fs.readdirSync(SV).filter(f => f.endsWith(".mjs") && !/\.ab\d+\.mjs$/.test(f));
+  const map = new Map(names.map(f => [f, f.slice(0, -4) + ".ab" + VER + ".mjs"]));
+  const esc = x => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const re = new RegExp("(?<![A-Za-z0-9_.\\-])(" + [...map.keys()].sort((a, b) => b.length - a.length).map(esc).join("|") + ")", "g");
+  for (const f of walk("public").filter(f => /\.(html|mjs)$/.test(f))) {
+    const t = fs.readFileSync(f, "utf8"), u = t.replace(re, (_, m) => map.get(m)); if (u !== t) fs.writeFileSync(f, u);
+  }
+  for (const [a, b] of map) fs.renameSync(SV + a, SV + b);
+  console.log("module files versioned:", map.size);
 }
