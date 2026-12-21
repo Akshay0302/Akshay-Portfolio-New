@@ -5,10 +5,10 @@ const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDi
 // 0. Undo the version tag on module file names (step 20 puts it back at the end), so the steps below find the original names.
 {
   const SV0 = "public/f/sites/KsjGLEP6poLIRVufn7sHy/";
-  const tagged = fs.readdirSync(SV0).filter(f => /\.ab\d+\.mjs$/.test(f));
-  for (const f of tagged) fs.renameSync(SV0 + f, SV0 + f.replace(/\.ab\d+\.mjs$/, ".mjs"));
+  const tagged = fs.readdirSync(SV0).filter(f => /\.ab[0-9a-f]+\.mjs$/.test(f));
+  for (const f of tagged) fs.renameSync(SV0 + f, SV0 + f.replace(/\.ab[0-9a-f]+\.mjs$/, ".mjs"));
   if (tagged.length) for (const f of walk("public").filter(f => /\.(html|mjs)$/.test(f))) {
-    const t = fs.readFileSync(f, "utf8"), u = t.replace(/\.ab\d+\.mjs/g, ".mjs"); if (u !== t) fs.writeFileSync(f, u);
+    const t = fs.readFileSync(f, "utf8"), u = t.replace(/\.ab[0-9a-f]+\.mjs/g, ".mjs"); if (u !== t) fs.writeFileSync(f, u);
   }
 }
 
@@ -391,11 +391,11 @@ await import("./build-lucid.mjs");
 
 // 20. Cache busting. /f/ is cached for a year, and these module files are edited in place by the steps above,
 //     so a browser that already has an old copy would keep showing old text (the nav said "Visuals" after hydration).
-//     Every module gets a version tag in its file name. BUMP VER whenever any module's content changes.
+//     Every module gets a version tag in its file name, computed from the modules' content, so it changes by itself whenever a module changes.
 {
-  const VER = 1;
   const SV = "public/f/sites/KsjGLEP6poLIRVufn7sHy/";
-  const names = fs.readdirSync(SV).filter(f => f.endsWith(".mjs") && !/\.ab\d+\.mjs$/.test(f));
+  const names = fs.readdirSync(SV).filter(f => f.endsWith(".mjs") && !/\.ab[0-9a-f]+\.mjs$/.test(f));
+  const VER = (await import("crypto")).createHash("sha1").update(names.sort().map(f => f + fs.readFileSync(SV + f, "utf8")).join("\n")).digest("hex").slice(0, 10);
   const map = new Map(names.map(f => [f, f.slice(0, -4) + ".ab" + VER + ".mjs"]));
   const esc = x => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const re = new RegExp("(?<![A-Za-z0-9_.\\-])(" + [...map.keys()].sort((a, b) => b.length - a.length).map(esc).join("|") + ")", "g");
