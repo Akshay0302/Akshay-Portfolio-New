@@ -156,3 +156,18 @@
     })();
   })();
 })();
+
+/* retry an image once or twice if it fails to load (flaky connection), instead of leaving a black box */
+document.addEventListener("error", function (e) {
+  var i = e.target;
+  if (!i || i.tagName !== "IMG") return;
+  var n = +(i.getAttribute("data-retry") || 0);
+  if (n >= 2) return;
+  i.setAttribute("data-retry", n + 1);
+  setTimeout(function () {
+    var u = i.currentSrc || i.src;
+    if (!u) return;
+    i.removeAttribute("srcset");
+    i.src = u + (u.indexOf("?") > -1 ? "&" : "?") + "r=" + (n + 1);
+  }, 600 * (n + 1));
+}, true);

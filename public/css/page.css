@@ -105,3 +105,9 @@ body.haegis .d4h span,body.haegis .d4m span,body.haegis .t4h span,body.haegis .p
 body.haegis .pv{font-weight:600;color:var(--text)}
 body.haegis ul:has(> li > p){padding-left:22px;margin:0;box-sizing:border-box}
 body.haegis .dz>.d10,body.haegis .tz,body.haegis .pz{align-items:stretch}
+/* BMW testing: thumbs icons small, coloured, centred on the heading line */
+body.hbmw .d2p,body.hbmw .t36,body.hbmw .p2m{color:#f22428;width:22px;height:22px}
+body.hbmw .d2s,body.hbmw .t39,body.hbmw .p2p{color:#21c41a;width:22px;height:22px}
+body.hbmw .d2p path,body.hbmw .t36 path,body.hbmw .p2m path,body.hbmw .d2s path,body.hbmw .t39 path,body.hbmw .p2p path{fill:currentColor}
+body.hbmw .d2n,body.hbmw .t34,body.hbmw .p2k{align-items:flex-end!important;gap:12px}
+body.hbmw .d2o,body.hbmw .d2r,body.hbmw .t35,body.hbmw .t38,body.hbmw .p2l,body.hbmw .p2o{width:22px!important;min-width:22px;flex:none;margin-bottom:-2px}
