@@ -1077,3 +1077,13 @@
 }
 
 @media (min-width:1440px){.d6{width:1400px;max-width:100%}}
+
+/* reported-problems cards: 16px top/bottom, no empty space */
+.dx{min-height:0;align-items:stretch}.dy{display:flex}
+.dz,.t10,.px{padding:16px 24px;justify-content:flex-start;flex:1}
+.dz>div,.t10>div,.px>div{padding-top:0;padding-bottom:0}
+.dz p,.t10 p,.px p{min-height:0}
+.ty,.pv{min-height:0}
+.dz>div,.t10>div,.px>div{row-gap:0}
+.dz p br+br,.t10 p br+br,.px p br+br{display:none}
+.dz p a,.t10 p a,.px p a{display:inline-block;margin-top:12px}

@@ -81,3 +81,12 @@
     root.addEventListener("dragstart", function (e) { e.preventDefault(); });
   });
 })();
+
+/* floating "Back to top": show after the first 300px of scrolling */
+(function () {
+  var t = document.querySelector(".totop");
+  if (!t) return;
+  function upd() { t.classList.toggle("on", scrollY > 300); }
+  addEventListener("scroll", upd, { passive: true });
+  upd();
+})();

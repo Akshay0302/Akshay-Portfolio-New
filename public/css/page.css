@@ -37,3 +37,8 @@ main>.cs-v{margin-left:auto;margin-right:auto}
 /* BMW / Aegis: heading sits the same distance under the hero as on Lucid (64px desktop and tablet, 40px phone) */
 @media (min-width:1440px){body.hbmw main>.cs-v:nth-child(5){margin-top:-56px}body.haegis main>.cs-v:nth-child(5){margin-top:-57px}}
 @media (min-width:768px) and (max-width:1439.98px){body.hbmw main>.cs-v:nth-child(6){margin-top:-16px}body.haegis main>.cs-v:nth-child(6){margin-top:-57px}}
+
+/* case studies: "Back to top" floats at the bottom right once you start scrolling */
+body.ct .totop{position:fixed;right:max(var(--pad-x),calc((100vw - 1408px)/2));bottom:24px;margin:0;width:auto;padding:0;z-index:60;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s ease,transform .25s ease,visibility .25s}
+body.ct .totop.on{opacity:1;visibility:visible;transform:none}
+@media (max-width:767.98px){body.ct .totop{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}}
