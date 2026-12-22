@@ -33,3 +33,7 @@ main>.cs-v{margin-left:auto;margin-right:auto}
 /* before / after comparison slider (BMW) */
 [data-ba]{cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 [data-ba] img{-webkit-user-drag:none;user-select:none}
+
+/* BMW / Aegis: heading sits the same distance under the hero as on Lucid (64px desktop and tablet, 40px phone) */
+@media (min-width:1440px){body.hbmw main>.cs-v:nth-child(5){margin-top:-56px}body.haegis main>.cs-v:nth-child(5){margin-top:-57px}}
+@media (min-width:768px) and (max-width:1439.98px){body.hbmw main>.cs-v:nth-child(6){margin-top:-16px}body.haegis main>.cs-v:nth-child(6){margin-top:-57px}}
