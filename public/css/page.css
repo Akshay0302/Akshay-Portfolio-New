@@ -111,3 +111,10 @@ body.hbmw .d2s,body.hbmw .t39,body.hbmw .p2p{color:#21c41a;width:22px;height:22p
 body.hbmw .d2p path,body.hbmw .t36 path,body.hbmw .p2m path,body.hbmw .d2s path,body.hbmw .t39 path,body.hbmw .p2p path{fill:currentColor}
 body.hbmw .d2n,body.hbmw .t34,body.hbmw .p2k{align-items:flex-end!important;gap:12px}
 body.hbmw .d2o,body.hbmw .d2r,body.hbmw .t35,body.hbmw .t38,body.hbmw .p2l,body.hbmw .p2o{width:22px!important;min-width:22px;flex:none;margin-bottom:-2px}
+
+/* BMW / Aegis hero: on big desktops the hero fills the whole screen (was a 1600px box) */
+@media (min-width:1440px){
+  body.hero main>.progress+.cs-v{max-width:none!important;width:100%!important;margin-left:0!important;margin-right:0!important;will-change:transform}
+  body.hero main>.progress+.cs-v>div:first-child{aspect-ratio:auto!important;height:100vh;min-height:100vh;width:100%}
+  body.hero main>.progress+.cs-v video,body.hero main>.progress+.cs-v img{object-fit:cover}
+}

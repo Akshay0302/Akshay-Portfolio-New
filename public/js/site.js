@@ -138,7 +138,8 @@
       var n = nameAt(e.target);
       if (n) { greeting = false; type(n, 120, 55); } else if (!greeting) type("", 0, 0);
     });
-    var onScroll = function () { scrolled = true; };
+    var lastScroll = 0;
+    var onScroll = function () { scrolled = true; lastScroll = performance.now(); };
     addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("scroll", onScroll, { passive: true, capture: true });
     document.documentElement.addEventListener("mouseleave", function () {
@@ -146,12 +147,14 @@
       type("", 0, 0);
     });
     (function frame() {
-      if (scrolled) {
+      if (scrolled && performance.now() - lastScroll > 140) {
         scrolled = false;
         if (target.x >= 0 && !greeting) type(nameAt(document.elementFromPoint(target.x, target.y)), 120, 55);
       }
-      pos.x += (target.x - pos.x) * 0.2; pos.y += (target.y - pos.y) * 0.2;
-      wrap.style.transform = "translate(" + (pos.x + 16) + "px," + (pos.y + 20) + "px)";
+      if (Math.abs(target.x - pos.x) > 0.3 || Math.abs(target.y - pos.y) > 0.3) {
+        pos.x += (target.x - pos.x) * 0.2; pos.y += (target.y - pos.y) * 0.2;
+        wrap.style.transform = "translate(" + (pos.x + 16) + "px," + (pos.y + 20) + "px)";
+      }
       requestAnimationFrame(frame);
     })();
   })();

@@ -72,7 +72,7 @@
   var cur = 1, tgt = 1, raf = 0;
   function box() { for (var i = 0; i < heroes.length; i++) if (getComputedStyle(heroes[i]).display !== "none") return heroes[i]; return null; }
   function step() {
-    cur += (tgt - cur) * .18;
+    cur = tgt;
     if (Math.abs(tgt - cur) < .0005) cur = tgt;
     heroes.forEach(function (h) { h.style.transformOrigin = "50% 0"; h.style.scale = cur === 1 ? "" : cur.toFixed(4); /* "scale" property: the page fade-up animation owns "transform" */ });
     raf = cur === tgt ? 0 : requestAnimationFrame(step);
