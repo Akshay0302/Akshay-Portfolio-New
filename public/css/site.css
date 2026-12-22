@@ -4,6 +4,7 @@
 @font-face{font-family:"DM Sans";font-weight:400;font-display:swap;src:url(/fonts/dmsans-400.woff2) format("woff2")}
 @font-face{font-family:"DM Sans";font-weight:500;font-display:swap;src:url(/fonts/dmsans-500.woff2) format("woff2")}
 @font-face{font-family:"DM Sans";font-weight:600;font-display:swap;src:url(/fonts/dmsans-600.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:700;font-display:swap;src:url(/fonts/dmsans-700.woff2) format("woff2")}
 
 :root{--text:#000;--muted:#6c6c70;--bg:#fff;--blue:#1c8aff;--blue-dark:#0a78eb;--glass:rgba(255,255,255,.72);--toggle-off:#e9e9ea;--toggle-on:#0a84ff;
   --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;--sans:"DM Sans",system-ui,sans-serif;--head:"Inter",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
