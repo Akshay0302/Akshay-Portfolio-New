@@ -61,3 +61,35 @@ body.haegis .d2z,body.haegis .d30,body.haegis .d31,body.haegis .d32,body.haegis 
 body.haegis .d11,body.haegis .d15,body.haegis .t10,body.haegis .p10{min-height:0}
 /* Aegis: the hero is black, so the top bar links turn white until the page is scrolled (desktop, where the hero sits under the bar) */
 @media (min-width:1440px){body.haegis .nav:not(.is-scrolled) .roll,body.haegis .nav:not(.is-scrolled) .nav__link{color:#fff}}
+
+/* Aegis, final type scale = Park+: headings Inter 600 43/45 (34/36 phone); lead DM Sans 600 and body DM Sans 400 both 21/29 (16/22 phone) */
+body.haegis .du,body.haegis .tt,body.haegis .pt,
+body.haegis .d1z,body.haegis .t1w,body.haegis .p1w,
+body.haegis .d3d,body.haegis .t3a,body.haegis .p3b,
+body.haegis .d4t,body.haegis .p5w{font-family:Inter,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:43px;font-weight:600;line-height:45.15px;letter-spacing:-1.72px}
+body.haegis .dw,body.haegis .tv,body.haegis .pv,body.haegis .p2x,
+body.haegis .d2j,body.haegis .t2g,body.haegis .p2f,body.haegis .d2l,body.haegis .t2i,body.haegis .p2i,
+body.haegis .d35,body.haegis .t32,body.haegis .p32,
+body.haegis .dy,body.haegis .tx,body.haegis .px,
+body.haegis .d14,body.haegis .t13,body.haegis .p13,body.haegis .d19,body.haegis .t16,body.haegis .p16,
+body.haegis .d34,body.haegis .t33,body.haegis .p33{font-size:21px;line-height:29.4px;letter-spacing:0}
+body.haegis .ds .dw,body.haegis .ds .tv,body.haegis .ds .pv,body.haegis .d35,body.haegis .t32,body.haegis .p32{font-weight:600;color:var(--text)}
+body.haegis .d20,body.haegis .t1x,body.haegis .p1x{font-family:"DM Sans",system-ui,sans-serif;font-size:24px;line-height:31px;font-weight:600;letter-spacing:-.3px}
+body.haegis .d12,body.haegis .t11,body.haegis .p11{font-size:32px;line-height:40px}
+body.haegis .d2q,body.haegis .t2n,body.haegis .p2m{opacity:1!important}
+@media (max-width:767.98px){
+  body.haegis .du,body.haegis .tt,body.haegis .pt,body.haegis .d1z,body.haegis .t1w,body.haegis .p1w,body.haegis .d3d,body.haegis .t3a,body.haegis .p3b,body.haegis .d4t,body.haegis .p5w{font-size:34px;line-height:35.7px;letter-spacing:-1.36px}
+  body.haegis .dw,body.haegis .tv,body.haegis .pv,body.haegis .p2x,body.haegis .d2j,body.haegis .t2g,body.haegis .p2f,body.haegis .d2l,body.haegis .t2i,body.haegis .p2i,body.haegis .d35,body.haegis .t32,body.haegis .p32,body.haegis .dy,body.haegis .tx,body.haegis .px,body.haegis .d14,body.haegis .t13,body.haegis .p13,body.haegis .d19,body.haegis .t16,body.haegis .p16{font-size:16px;line-height:22.4px}
+  body.haegis .d20,body.haegis .t1x,body.haegis .p1x{font-size:20px;line-height:26px}
+  body.haegis .d12,body.haegis .t11,body.haegis .p11{font-size:26px;line-height:32px}
+}
+/* Aegis spacing: no forced min-heights, pain points heading above its list, branding copy regular weight */
+body.haegis div:has(> .dv > .du){min-height:0!important;justify-content:flex-start!important;align-items:flex-start!important}
+body.haegis main h4,body.haegis main h3{min-height:0!important}
+body.haegis .d2q{flex-direction:column;gap:32px}
+body.haegis .d2r{width:100%}
+body.haegis .d2s{max-width:100%;width:100%;align-items:stretch}
+body.haegis .d35,body.haegis .t32,body.haegis .p32{font-weight:400;color:var(--muted)}
+body.haegis .d35 strong,body.haegis .t32 strong,body.haegis .p32 strong,body.haegis .d37,body.haegis .d38,body.haegis .d39,body.haegis .d3a,body.haegis .t34,body.haegis .t35,body.haegis .t36,body.haegis .t37,body.haegis .p34,body.haegis .p35,body.haegis .p36,body.haegis .p37{font-weight:600;font-size:inherit;color:var(--text)}
+body.haegis .d2s{flex:none}
+body.haegis .d2s .d10{justify-content:flex-start;gap:24px}
