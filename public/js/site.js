@@ -18,6 +18,17 @@
     });
   }
 
+  /* animated logo: show the still first, swap in the animation once it has downloaded */
+  var logo = document.querySelector(".nav__logo img[data-anim]");
+  if (logo && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var loadAnim = function () {
+      var im = new Image();
+      im.onload = function () { logo.src = im.src; };
+      im.src = logo.getAttribute("data-anim");
+    };
+    if (document.readyState === "complete") loadAnim(); else addEventListener("load", loadAnim);
+  }
+
   var nav = document.querySelector(".nav");
   if (nav) {
     var onScroll = function () { nav.classList.toggle("is-scrolled", window.scrollY > 8); };

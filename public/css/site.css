@@ -23,7 +23,7 @@ img,video,canvas,svg{display:block}
 .nav.is-scrolled .nav__glass{opacity:1}
 .nav__inner{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;height:100%;padding:16px var(--pad-x)}
 .nav__logo{display:flex;align-items:center;justify-content:center;height:38px;width:74px}
-.nav__logo img{width:74px;height:74px;flex:none}
+.nav__logo img{width:74px;height:74px;flex:none;object-fit:contain;object-position:50% 100%}
 .nav__right{display:flex;align-items:center;gap:24px}
 .roll{display:block;position:relative;height:22px;overflow:hidden;font:400 16px/22px var(--mono);color:var(--text)}
 .roll>span{display:block;transition:transform .4s cubic-bezier(.12,.23,.5,1)}
