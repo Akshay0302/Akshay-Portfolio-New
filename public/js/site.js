@@ -69,6 +69,11 @@
     setBar();
   }
   var toTop = document.querySelector(".totop");
+  if (toTop) {
+    var showTop = function () { toTop.classList.toggle("on", window.scrollY > 300); };
+    window.addEventListener("scroll", showTop, { passive: true });
+    showTop();
+  }
   if (toTop) toTop.addEventListener("click", function (e) {
     e.preventDefault();
     scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
