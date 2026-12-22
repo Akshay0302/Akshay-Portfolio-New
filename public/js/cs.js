@@ -47,7 +47,7 @@
   function step() {
     cur += (tgt - cur) * .18;
     if (Math.abs(tgt - cur) < .0005) cur = tgt;
-    heroes.forEach(function (h) { h.style.transformOrigin = "50% 0"; h.style.transform = cur === 1 ? "" : "scale(" + cur.toFixed(4) + ")"; });
+    heroes.forEach(function (h) { h.style.transformOrigin = "50% 0"; h.style.scale = cur === 1 ? "" : cur.toFixed(4); /* "scale" property: the page fade-up animation owns "transform" */ });
     raf = cur === tgt ? 0 : requestAnimationFrame(step);
   }
   function calc() {
