@@ -34,3 +34,30 @@ main>.cs-v{margin-left:auto;margin-right:auto}
 /* Aegis Key Stages icons: same green as the underline, filled */
 body.haegis .d1q,body.haegis .t1n,body.haegis .p1n{color:rgb(50,174,140)}
 body.haegis .d1q path,body.haegis .t1n path,body.haegis .p1n path{fill:currentColor}
+
+/* Aegis: same type system as Park+ / BMW / Lucid (DM Sans 400 body, Inter headings, nothing heavier than 600) */
+body.haegis .dz,body.haegis .ty,body.haegis .py{opacity:1!important}
+body.haegis .dw,body.haegis .tv,body.haegis .pv,body.haegis .p2x,
+body.haegis .d2j,body.haegis .t2g,body.haegis .p2f,body.haegis .d2l,body.haegis .t2i,body.haegis .p2i,
+body.haegis .d35,body.haegis .t32,body.haegis .p32{font-family:"DM Sans",system-ui,sans-serif;font-size:19px;font-weight:400;line-height:1.55;letter-spacing:0;color:var(--text)}
+body.haegis .d2j,body.haegis .t2g,body.haegis .p2f,body.haegis .d2l,body.haegis .t2i,body.haegis .p2i,body.haegis .d35,body.haegis .t32,body.haegis .p32{color:var(--muted)}
+body.haegis .d37,body.haegis .d38,body.haegis .d39,body.haegis .d3a,body.haegis .t34,body.haegis .t35,body.haegis .t36,body.haegis .t37,body.haegis .p34,body.haegis .p35,body.haegis .p36,body.haegis .p37{font-family:inherit;font-weight:600;color:var(--text)}
+/* the Problem quote sits on its own dark card so the white text is readable */
+body.haegis .dy,body.haegis .tx,body.haegis .px{box-sizing:border-box;padding:24px 28px;border-radius:16px;background:#1c1c1e;font-family:"DM Sans",system-ui,sans-serif;font-size:21px;font-weight:400;line-height:1.5;letter-spacing:0;color:#fff}
+/* Goal / Outcome cards */
+body.haegis .d14,body.haegis .t13,body.haegis .p13,body.haegis .d19,body.haegis .t16,body.haegis .p16{font-family:"DM Sans",system-ui,sans-serif;font-size:18px;font-weight:400;line-height:1.55;color:var(--text)}
+body.haegis .d12,body.haegis .t11,body.haegis .p11{font-size:32px;line-height:40px;letter-spacing:-1.28px}
+body.haegis .d17{padding-left:20px}
+/* sub-headings: 600, not 700 */
+body.haegis .d20,body.haegis .t1x,body.haegis .p1x,body.haegis .d2w,body.haegis .t2t,body.haegis .p2q{font-weight:600}
+body.haegis .d1l,body.haegis .d1h,body.haegis .t1i,body.haegis .t1e,body.haegis .p1i,body.haegis .p1e,
+body.haegis .d2z,body.haegis .d30,body.haegis .d31,body.haegis .d32,body.haegis .t2w,body.haegis .t2x,body.haegis .t2y,body.haegis .t2z{font-weight:600}
+@media (max-width:767.98px){
+  body.haegis .dw,body.haegis .tv,body.haegis .pv,body.haegis .p2x{font-size:16px}
+  body.haegis .dy,body.haegis .tx,body.haegis .px{font-size:18px;padding:20px 24px}
+  body.haegis .d14,body.haegis .t13,body.haegis .p13,body.haegis .d19,body.haegis .t16,body.haegis .p16{font-size:16px}
+  body.haegis .d12,body.haegis .t11,body.haegis .p11{font-size:26px;line-height:32px}
+}
+body.haegis .d11,body.haegis .d15,body.haegis .t10,body.haegis .p10{min-height:0}
+/* Aegis: the hero is black, so the top bar links turn white until the page is scrolled (desktop, where the hero sits under the bar) */
+@media (min-width:1440px){body.haegis .nav:not(.is-scrolled) .roll,body.haegis .nav:not(.is-scrolled) .nav__link{color:#fff}}
