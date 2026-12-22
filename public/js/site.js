@@ -45,6 +45,12 @@
       nav.querySelectorAll(".drawer a").forEach(function (a) {
         a.addEventListener("click", function () { setOpen(false); });
       });
+      /* tap anywhere outside the open drawer (or press Esc) closes it; the tap does not also hit what is underneath */
+      document.addEventListener("click", function (e) {
+        if (!nav.classList.contains("is-open") || nav.contains(e.target)) return;
+        e.preventDefault(); e.stopPropagation(); setOpen(false);
+      }, true);
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
       window.addEventListener("resize", function () { if (window.innerWidth >= 810) setOpen(false); });
     }
   }

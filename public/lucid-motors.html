@@ -255,7 +255,7 @@ var tgb=document.getElementById("tg"),SUN='<svg width="15" height="15" viewBox="
 function rt(d){tgb.setAttribute("aria-checked",d);tgb.style.background=d?"rgb(10, 132, 255)":"rgb(233, 233, 234)";var sp=tgb.firstElementChild;sp.style.insetInlineStart=d?"20px":"2px";sp.innerHTML=d?MOON:SUN}
 rt(h.classList.contains("dark"));
 tgb.onclick=function(){var d=h.classList.toggle("dark");rt(d);try{localStorage.setItem("ab-theme",d?"dark":"light")}catch(e){}};
-document.getElementById("bg").onclick=function(){nav.classList.toggle("open");s()};
+document.getElementById("bg").onclick=function(){nav.classList.toggle("open");s()};document.addEventListener("click",function(e){if(nav.classList.contains("open")&&!nav.contains(e.target)){e.preventDefault();e.stopPropagation();nav.classList.remove("open");s()}},true);
 nav.querySelectorAll(".links a").forEach(function(a){a.onclick=function(){nav.classList.remove("open")}});
 up.onclick=function(e){e.preventDefault();scrollTo({top:0})};
 })();
