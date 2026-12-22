@@ -29,3 +29,7 @@
 main>.cs-v{margin-left:auto;margin-right:auto}
 @media (min-width:1440px){body.hero main{margin-top:calc(var(--nav-h) * -1)}}
 .cs-v header{min-width:0}
+
+/* before / after comparison slider (BMW) */
+[data-ba]{cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+[data-ba] img{-webkit-user-drag:none;user-select:none}

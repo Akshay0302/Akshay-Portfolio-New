@@ -21,7 +21,7 @@
     var gap = function () { return parseFloat(getComputedStyle(track).columnGap) || 0; };
     var show = function (k, instant) {
       i = (k + n) % n;
-      var w = track.children[0].getBoundingClientRect().width;
+      var s0 = track.children[0], w = (s0.firstElementChild && getComputedStyle(s0).display === "contents" ? s0.firstElementChild : s0).getBoundingClientRect().width;
       track.style.transition = instant ? "none" : "transform .5s cubic-bezier(.44,0,.56,1)";
       track.style.transform = "translateX(" + (-i * (w + gap())) + "px)";
       dots.forEach(function (d, j) { var b = d.firstElementChild; if (b) b.style.opacity = j === i ? "1" : ".5"; });
@@ -59,4 +59,25 @@
   addEventListener("scroll", calc, { passive: true });
   addEventListener("resize", calc);
   calc();
+})();
+
+/* before / after comparison sliders: drag (or tap) to reveal */
+(function () {
+  var clips = [].slice.call(document.querySelectorAll(".cs-v div")).filter(function (d) {
+    return d.firstElementChild && d.firstElementChild.tagName === "IMG" && getComputedStyle(d).clipPath.indexOf("inset(") === 0;
+  });
+  clips.forEach(function (clip) {
+    var root = clip.parentElement, handle = root.lastElementChild, dragging = false;
+    root.setAttribute("data-ba", "");
+    function set(x) {
+      var r = root.getBoundingClientRect(), p = Math.min(100, Math.max(0, (x - r.left) / r.width * 100));
+      clip.style.clipPath = "inset(0px 0px 0px " + p + "%)";
+      if (handle && handle !== clip) handle.style.left = p + "%";
+    }
+    root.addEventListener("pointerdown", function (e) { dragging = true; try { root.setPointerCapture(e.pointerId); } catch (_) {} set(e.clientX); });
+    root.addEventListener("pointermove", function (e) { if (dragging) set(e.clientX); });
+    root.addEventListener("pointerup", function () { dragging = false; });
+    root.addEventListener("pointercancel", function () { dragging = false; });
+    root.addEventListener("dragstart", function (e) { e.preventDefault(); });
+  });
 })();
