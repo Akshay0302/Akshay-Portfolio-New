@@ -49,6 +49,25 @@
     }
   }
 
+  /* ---------- reading progress line (sub pages) + back to top ---------- */
+  var bar = document.querySelector(".progress i");
+  if (bar) {
+    var mainEl = document.querySelector("main");
+    var setBar = function () {
+      var end = mainEl.offsetTop + mainEl.offsetHeight - innerHeight;
+      var p = end > 0 ? Math.min(1, Math.max(0, scrollY / end)) : 1;
+      bar.style.transform = "scaleX(" + p + ")";
+    };
+    addEventListener("scroll", setBar, { passive: true });
+    addEventListener("resize", setBar);
+    setBar();
+  }
+  var toTop = document.querySelector(".totop");
+  if (toTop) toTop.addEventListener("click", function (e) {
+    e.preventDefault();
+    scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  });
+
   /* ---------- cursor pill: types a greeting on Home, and the project name over big cards ---------- */
   if (matchMedia("(hover: hover) and (pointer: fine)").matches) (function () {
     var MSG = "Hey there \uD83D\uDC4B";
