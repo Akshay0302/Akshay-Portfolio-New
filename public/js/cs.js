@@ -37,3 +37,26 @@
     show(0, true);
   });
 })();
+
+/* hero scene: scales down as you scroll past it (case studies that open with a full-screen hero) */
+(function () {
+  if (!document.body.classList.contains("hero") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var heroes = [].slice.call(document.querySelectorAll("main > .cs-v")).slice(0, 3);
+  var cur = 1, tgt = 1, raf = 0;
+  function box() { for (var i = 0; i < heroes.length; i++) if (getComputedStyle(heroes[i]).display !== "none") return heroes[i]; return null; }
+  function step() {
+    cur += (tgt - cur) * .18;
+    if (Math.abs(tgt - cur) < .0005) cur = tgt;
+    heroes.forEach(function (h) { h.style.transformOrigin = "50% 0"; h.style.transform = cur === 1 ? "" : "scale(" + cur.toFixed(4) + ")"; });
+    raf = cur === tgt ? 0 : requestAnimationFrame(step);
+  }
+  function calc() {
+    var b = box(); if (!b) return;
+    var H = b.offsetHeight || innerHeight, p = Math.min(1, Math.max(0, scrollY / H));
+    tgt = 1 - .22 * p;
+    if (!raf) raf = requestAnimationFrame(step);
+  }
+  addEventListener("scroll", calc, { passive: true });
+  addEventListener("resize", calc);
+  calc();
+})();

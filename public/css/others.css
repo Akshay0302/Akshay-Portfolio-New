@@ -1,0 +1,16 @@
+/* "Other projects" strip shared by the case studies and Lucid */
+.op{--mono:"IBM Plex Mono",ui-monospace,monospace;--sans:"DM Sans",system-ui,sans-serif;background:#f2f2f7;padding:96px 0 80px 96px;overflow:hidden}
+:root[data-theme=dark] .op,.dark .op{background:#1a1a1a}
+.op__lab{margin:0 0 24px;font:600 13px/15.6px Inter,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.52px;text-transform:uppercase;color:#6c6c70}
+:root[data-theme=dark] .op__lab,.dark .op__lab{color:#999}
+.op__strip{display:flex;gap:30px;overflow-x:auto;overflow-y:hidden;padding:0 48px 0 0;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;cursor:grab}
+.op__strip::-webkit-scrollbar{display:none}
+.op__strip.drag{cursor:grabbing;user-select:none}
+.op__strip.drag .card{pointer-events:none}
+.op .card{flex:0 0 440px;width:440px}
+.op .card__media{height:293px}
+.op .card__name{font:600 18px/23.4px Inter,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;margin-top:8px;padding-bottom:6px;color:var(--text,#000)}
+:root[data-theme=dark] .op .card__name,.dark .op .card__name{color:#fff}
+.op .card img{-webkit-user-drag:none}
+@media (max-width:1439.98px){.op{padding:80px 0 80px 96px}.op .card{flex-basis:380px;width:380px}.op .card__media{height:253px}.op__strip{padding-right:32px}}
+@media (max-width:809.98px){.op{padding:64px 0 80px 16px}.op .card{flex-basis:280px;width:280px}.op .card__media{height:187px}.op__strip{gap:20px;padding-right:16px}}
