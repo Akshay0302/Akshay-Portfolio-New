@@ -22,7 +22,7 @@
     S.textH = head ? Math.round(head.getBoundingClientRect().height) : 230;
     if (R) return layoutStacked();
     var F = S.nav, z = Math.max(420, P - F), B = 5, re = Math.round(N * .089);
-    var V = Math.max(Math.round(P * .232) - F, S.textH + 48);
+    var V = Math.max(Math.round(P * .232) - F, S.textH + 48) - 16;
     var H = Math.round(P * .51), U = Math.round(H * 1.5), ie = Math.round(U * 1.15);
     var W = Math.round((H - B) / 2), G = Math.round(W * 1.5), ae = G * 4 + B * 3;
     var K = re + U * 4 + B * 4 + ae + Math.round(N * .089);

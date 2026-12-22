@@ -1,0 +1,39 @@
+/* Case studies: videos play only while on screen; image carousels */
+(function () {
+  var vids = [].slice.call(document.querySelectorAll("video[data-src]"));
+  var io = vids.length && "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting && v.offsetParent !== null) {
+        if (!v.getAttribute("src")) v.src = v.getAttribute("data-src");
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+      } else if (v.getAttribute("src")) v.pause();
+    });
+  }, {rootMargin: "300px 0px"}) : null;
+  vids.forEach(function (v) { if (io) io.observe(v); else { v.src = v.getAttribute("data-src"); v.play(); } });
+
+  [].slice.call(document.querySelectorAll("[data-car]")).forEach(function (car) {
+    var track = car.querySelector("[data-car-track]");
+    if (!track) return;
+    var n = track.children.length, i = 0;
+    var prev = car.querySelector("[data-car-prev]"), next = car.querySelector("[data-car-next]");
+    var dots = [].slice.call(car.querySelectorAll("[data-car-dot]"));
+    var gap = function () { return parseFloat(getComputedStyle(track).columnGap) || 0; };
+    var show = function (k, instant) {
+      i = (k + n) % n;
+      var w = track.children[0].getBoundingClientRect().width;
+      track.style.transition = instant ? "none" : "transform .5s cubic-bezier(.44,0,.56,1)";
+      track.style.transform = "translateX(" + (-i * (w + gap())) + "px)";
+      dots.forEach(function (d, j) { var b = d.firstElementChild; if (b) b.style.opacity = j === i ? "1" : ".5"; });
+    };
+    if (prev) prev.addEventListener("click", function () { show(i - 1); });
+    if (next) next.addEventListener("click", function () { show(i + 1); });
+    dots.forEach(function (d, j) { d.addEventListener("click", function () { show(j); }); });
+    var x0 = null;
+    car.addEventListener("pointerdown", function (e) { if (e.target.closest("button")) return; x0 = e.clientX; });
+    window.addEventListener("pointerup", function (e) { if (x0 === null) return; var dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1)); });
+    window.addEventListener("resize", function () { show(i, true); });
+    track.style.willChange = "transform";
+    show(0, true);
+  });
+})();

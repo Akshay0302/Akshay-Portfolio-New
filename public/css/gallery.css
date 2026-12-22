@@ -17,7 +17,7 @@
 @media (min-width:1024px){
   .gallery{height:var(--outer-h,3800px)}
   .stage{position:sticky;top:var(--nav,70px);height:var(--stage-h,700px);overflow:visible;clip-path:inset(0 0 -3000px 0);pointer-events:none}
-  .head{max-width:820px;margin:0 auto;padding:3.2vh 20px 0}
+  .head{max-width:820px;margin:0 auto;padding:max(0px,calc(3.2vh - 16px)) 20px 0}
   .track{pointer-events:auto;position:absolute;top:var(--track-top,261px);left:0;padding-left:var(--pad-l,128px);display:flex;align-items:flex-start;gap:5px;will-change:transform}
   .track>.card--big{transition:width .45s cubic-bezier(.2,.7,.4,1)}
   .others{flex:0 0 auto;width:var(--grid-w,1000px)}
@@ -26,7 +26,7 @@
 }
 /* ---- tablet + phone: stacked list ---- */
 @media (max-width:1023.98px){
-  .gallery{height:auto;padding:40px 32px 72px}
+  .gallery{height:auto;padding:24px 32px 72px}
   .stage{height:auto}
   .dots{z-index:0}
   .head{padding:0}
@@ -43,7 +43,7 @@
   .others__grid .card__name{display:block;margin-top:8px}
 }
 @media (max-width:699.98px){
-  .gallery{padding:28px 16px 56px}
+  .gallery{padding:12px 16px 56px}
   .head__name{font-size:34px}
   .head__intro{font-size:17px}
   .head__sub{font-size:15px}

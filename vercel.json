@@ -5,6 +5,16 @@
       "source": "/visuals",
       "destination": "/play",
       "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/about",
+      "permanent": false
+    },
+    {
+      "source": "/project-Home",
+      "destination": "/work",
+      "permanent": false
     }
   ],
   "headers": [
