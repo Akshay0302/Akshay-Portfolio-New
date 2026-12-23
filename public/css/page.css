@@ -124,3 +124,13 @@ body.hbmw .d2o,body.hbmw .d2r,body.hbmw .t35,body.hbmw .t38,body.hbmw .p2l,body.
 .d1j,.t1j,.p1j,.d1p,.t1p,.p1p{padding:11px 22px!important;box-sizing:border-box}
 .d1i,.d1o,.t1i,.t1o,.p1i,.p1o{width:auto!important}
 .d1h,.t1h,.p1h{gap:10px}
+
+/* BVAM intro: same layout as the Park+ header (italic summary, then Role / Description rows) */
+.bv-intro{max-width:1440px;margin:0 auto;padding:96px 96px 24px;color:var(--text,#000)}
+.bv-sub{margin:0 0 72px;font:italic 500 28px/32.5px "DM Sans",sans-serif;letter-spacing:-1px;max-width:1100px}
+.bv-row{display:grid;grid-template-columns:430px 1fr;gap:0;padding:0 0 40px;align-items:start}
+.bv-row h2{margin:0;font:600 32px/36px "Inter",sans-serif;letter-spacing:-1.3px}
+.bv-row p{margin:0;font:600 20px/25px "DM Sans",sans-serif;letter-spacing:-.4px;color:#636366;max-width:820px}
+[data-theme=dark] .bv-row p{color:#999}
+@media (max-width:1439.98px){.bv-intro{padding:64px 64px 16px}.bv-row{grid-template-columns:260px 1fr}}
+@media (max-width:767.98px){.bv-intro{padding:40px 16px 8px}.bv-sub{font-size:22px;line-height:26px;margin-bottom:40px}.bv-row{grid-template-columns:1fr;gap:8px;padding-bottom:28px}.bv-row h2{font-size:24px;line-height:28px}.bv-row p{font-size:16px;line-height:22px}}
