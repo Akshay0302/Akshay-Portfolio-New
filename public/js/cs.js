@@ -108,3 +108,53 @@
     root.addEventListener("dragstart", function (e) { e.preventDefault(); });
   });
 })();
+
+/* BVAM hero: tap a bag to show it, and the bags rotate on their own */
+(function () {
+  var roots = [].slice.call(document.querySelectorAll("main > .cs-v")).slice(0, 3);
+  roots.forEach(function (root) {
+    var row = [].slice.call(root.querySelectorAll("div")).filter(function (d) {
+      return d.children.length === 4 && /Ghost Octane/.test(d.textContent) && [].every.call(d.children, function (c) { return c.querySelector("img"); });
+    })[0];
+    if (!row) return;
+    var imgs = root.querySelectorAll("img"), hero = imgs[0];
+    root.querySelectorAll("div:empty").forEach(function (e) { e.style.pointerEvents = "none"; });
+    root.querySelectorAll("a[href='']").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); }); });
+    var items = [].slice.call(row.children).map(function (it) {
+      var im = it.querySelector("img"), lab = it.querySelector("p"), wrap = lab.parentElement.parentElement, card = wrap.parentElement;
+      var shades = [].slice.call(card.children).filter(function (c) { return !c.children.length; });
+      return { it: it, im: im, lab: wrap, card: card, shades: shades, h0: parseFloat(getComputedStyle(card).height) };
+    });
+    var hOn = items[0].h0, hOff = items[1].h0, cur = 0, timer = 0;
+    items.forEach(function (o, i) {
+      o.it.style.cursor = "pointer"; o.it.style.transition = "flex-grow .35s ease, opacity .35s ease";
+      o.card.style.transition = "height .35s ease"; o.lab.style.transition = "opacity .3s ease";
+      o.it.setAttribute("role", "button"); o.it.setAttribute("tabindex", "0");
+      o.it.setAttribute("aria-label", o.lab.textContent.trim());
+      o.it.addEventListener("click", function () { show(i, true); });
+      o.it.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(i, true); } });
+    });
+    function paint() {
+      items.forEach(function (o, i) {
+        var on = i === cur;
+        o.it.style.flex = (on ? 140 : 99) + " 1 0px"; o.it.style.opacity = on ? "1" : ".7";
+        o.card.style.height = (on ? hOn : hOff) + "px"; o.lab.style.opacity = on ? "1" : "0";
+        o.shades.forEach(function (s) { if (/rgba?\(0, 0, 0/.test(getComputedStyle(s).backgroundColor)) s.style.opacity = on ? "0" : ""; });
+      });
+    }
+    function show(i, byUser) {
+      cur = i; paint();
+      var o = items[i];
+      hero.style.transition = "opacity .25s ease"; hero.style.opacity = ".15";
+      var n = new Image(); n.onload = n.onerror = function () {
+        hero.removeAttribute("loading"); hero.removeAttribute("srcset");
+        hero.src = o.im.currentSrc || o.im.src; hero.style.objectPosition = getComputedStyle(o.im).objectPosition;
+        hero.alt = o.im.alt; hero.style.opacity = "1";
+      };
+      n.src = o.im.currentSrc || o.im.src;
+      clearInterval(timer); timer = setInterval(function () { show((cur + 1) % items.length); }, byUser ? 7000 : 4500);
+    }
+    paint();
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(function () { show((cur + 1) % items.length); }, 4500);
+  });
+})();

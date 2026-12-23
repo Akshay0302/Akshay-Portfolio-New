@@ -118,3 +118,9 @@ body.hbmw .d2o,body.hbmw .d2r,body.hbmw .t35,body.hbmw .t38,body.hbmw .p2l,body.
   body.hero main>.progress+.cs-v>div:first-child{aspect-ratio:auto!important;height:100vh;min-height:100vh;width:100%}
   body.hero main>.progress+.cs-v video,body.hero main>.progress+.cs-v img{object-fit:cover}
 }
+
+/* BVAM hero buttons: dark text on the white button (white-on-white in dark mode), comfortable padding */
+.d1m,.d1n .d1m,.t1m,.p1m{color:#111}
+.d1j,.t1j,.p1j,.d1p,.t1p,.p1p{padding:11px 22px!important;box-sizing:border-box}
+.d1i,.d1o,.t1i,.t1o,.p1i,.p1o{width:auto!important}
+.d1h,.t1h,.p1h{gap:10px}
