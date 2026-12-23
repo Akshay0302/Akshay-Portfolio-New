@@ -7,3 +7,5 @@
 @media (hover:hover){.totop:hover .totop__tip{opacity:1;background:#1c8aff}.totop:hover .totop__btn{background:#1c8aff}}
 @media (max-width:1439.98px){.totop{right:64px}}
 @media (max-width:767.98px){.totop{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}.totop__tip{display:none}}
+
+.totop,.totop:hover,.totop:focus,.totop *{text-decoration:none!important}
